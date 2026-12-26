@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>a1meon — Software &amp; Visual Experiments</title>
-    <meta name="description" content="a1meon 的个人主页。桌面软件、实时交互作品和创作手记。" />
+    <title>a1meon — Software &amp; Generative Art</title>
+    <meta
+      name="description"
+      content="a1meon 的软件与视觉作品集，收录桌面应用、影像创作工具、交互式生成艺术与创作手记。"
+    />
     <link rel="canonical" href="https://a1meon.github.io/" />
-    <meta property="og:title" content="a1meon — Software &amp; Visual Experiments" />
+    <meta property="og:title" content="a1meon — Software &amp; Generative Art" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://a1meon.github.io/" />
     <meta
       property="og:description"
-      content="我做桌面软件，也用代码画画。这里有我做的工具、实时视觉实验和创作手记。"
+      content="a1meon 的软件与视觉作品集，收录桌面应用、影像创作工具、交互式生成艺术与创作手记。"
     />
     <meta property="og:image" content="https://a1meon.github.io/assets/cover.jpg" />
     <meta property="og:image:width" content="1600" />
@@ -75,7 +78,7 @@
       <nav id="links" aria-label="主导航">
         <a href="#work">软件作品</a>
         <a href="#lab">视觉实验</a>
-        <a href="#notes">手记</a>
+        <a href="#notes">创作手记</a>
         <a href="#about">关于</a>
       </nav>
       <div class="actions">
@@ -98,7 +101,7 @@
         <canvas
           id="art"
           tabindex="0"
-          aria-label="交互雕塑。拖动旋转，按住拆解，按左右键切换，空格键展开，双击复位。"
+          aria-label="交互雕塑。拖动旋转，长按展开，双击复位。键盘左右键切换形态，空格键展开。"
         ></canvas>
 
         <div class="deck">
@@ -117,7 +120,7 @@
             </div>
           </section>
           <a id="explore" href="#work"
-            ><svg class="icon"><use href="#arrow" /></svg>向下浏览作品</a
+            ><svg class="icon"><use href="#arrow" /></svg>浏览作品</a
           >
           <div class="tools">
             <div id="hint">
@@ -144,38 +147,38 @@
           <div class="directory">
             <div class="kicker">01<span></span>软件作品</div>
             <div class="heading">
-              <h2 id="work-title">Selected Work<sup>(04)</sup></h2>
+              <h2 id="work-title" lang="en">Software<sup>(04)</sup></h2>
               <a
                 href="https://github.com/a1meon?tab=repositories"
                 class="external"
                 target="_blank"
                 rel="noopener"
-                >全部项目 <svg class="icon"><use href="#arrow" /></svg
+                >全部仓库 <svg class="icon"><use href="#arrow" /></svg
               ></a>
             </div>
             <div class="projects">
               <a class="project active" href="https://github.com/a1meon/Voluma" data-id="voluma">
                 <span class="platform">01 &nbsp; / &nbsp; WINDOWS</span>
                 <h3>Voluma</h3>
-                <p>把硬盘画成一张地图，找出占空间的文件和缓存。</p>
+                <p>磁盘空间分析与应用缓存迁移</p>
                 <svg class="icon"><use href="#arrow" /></svg>
               </a>
               <a class="project" href="https://github.com/a1meon/qingtu" data-id="qingtu">
                 <span class="platform">02 &nbsp; / &nbsp; MACOS + WINDOWS</span>
                 <h3>轻图 <small>Qingtu</small></h3>
-                <p>在本地压缩、裁剪和拼接图片，导出前就能对比细节。</p>
+                <p>图像压缩、裁剪与拼接</p>
                 <svg class="icon"><use href="#arrow" /></svg>
               </a>
               <a class="project" href="https://github.com/a1meon/prompt_manager" data-id="prompt">
                 <span class="platform">03 &nbsp; / &nbsp; WINDOWS</span>
                 <h3>Prompt Manager</h3>
-                <p>把常用提示词存成模板，填入变量，批量生成不同版本。</p>
+                <p>提示词模板管理与批量生成</p>
                 <svg class="icon"><use href="#arrow" /></svg>
               </a>
               <a class="project" href="https://github.com/a1meon/seedance25-director" data-id="director">
-                <span class="platform">04 &nbsp; / &nbsp; AI FILMMAKING</span>
+                <span class="platform">04 &nbsp; / &nbsp; Claude Skill</span>
                 <h3>Seedance Director</h3>
-                <p>把一段剧本拆成镜头，记住上一镜的站位、动作和光线。</p>
+                <p>分镜设计与视频提示词生成</p>
                 <svg class="icon"><use href="#arrow" /></svg>
               </a>
             </div>
@@ -186,8 +189,7 @@
       <section id="lab" class="block dark" aria-labelledby="lab-title">
         <div class="kicker">02<span></span>视觉实验</div>
         <div class="heading">
-          <h2 id="lab-title">Visual Lab<sup>(03)</sup></h2>
-          <p>进入画面，移动指尖，留下一张自己的版本。</p>
+          <h2 id="lab-title" lang="en">Visual Studies<sup>(03)</sup></h2>
         </div>
         <div class="prints">
           <button class="print" data-id="afterimage">
@@ -195,18 +197,21 @@
             <span
               ><b>Afterimage</b>余像<svg class="icon"><use href="#expand" /></svg
             ></span>
+            <span class="print-caption">140 条曲线汇成光带，交叠处亮度递增。</span>
           </button>
           <button class="print" data-id="moire">
             <canvas aria-hidden="true"></canvas>
             <span
               ><b>Moiré</b>干涉<svg class="icon"><use href="#expand" /></svg
             ></span>
+            <span class="print-caption">两组线条交错，形成缓慢移动的明暗条纹。</span>
           </button>
           <button class="print" data-id="drift">
             <canvas aria-hidden="true"></canvas>
             <span
               ><b>Drift</b>漂移<svg class="icon"><use href="#expand" /></svg
             ></span>
+            <span class="print-caption">17,700 个粒子勾勒出不断扭转的环面。</span>
           </button>
         </div>
       </section>
@@ -215,22 +220,22 @@
         <div class="kicker">03<span></span>创作手记</div>
         <div class="writing">
           <div class="heading">
-            <h2 id="notes-title">Notes<sup>(03)</sup></h2>
+            <h2 id="notes-title" lang="en">Notes<sup>(03)</sup></h2>
           </div>
           <div class="stories">
             <a class="story" href="#plates"
               ><span>01 &nbsp; / &nbsp; WEBGL</span>
-              <h3>让 112 片金属穿过一个名字</h3>
+              <h3>字标与深度测试</h3>
               <svg class="icon"><use href="#arrow" /></svg
             ></a>
             <a class="story" href="#pixel"
               ><span>02 &nbsp; / &nbsp; QINGTU</span>
-              <h3>拼图边缘为什么多了一列透明像素？</h3>
+              <h3>图像拼接中的舍入误差</h3>
               <svg class="icon"><use href="#arrow" /></svg
             ></a>
             <a class="story" href="#cut"
-              ><span>03 &nbsp; / &nbsp; STORYBOARD</span>
-              <h3>切到近景，杯子还在哪只手？</h3>
+              ><span>03 &nbsp; / &nbsp; EDITING</span>
+              <h3>同一场戏的两种剪法</h3>
               <svg class="icon"><use href="#arrow" /></svg
             ></a>
           </div>
@@ -238,23 +243,20 @@
       </section>
     </main>
     <footer id="about" class="block">
-      <div class="kicker">04<span></span>关于我</div>
+      <div class="kicker">04<span></span>关于</div>
       <div class="bio">
-        <h2>Hi, I’m a1meon.</h2>
+        <h2 lang="en">About</h2>
         <div>
-          <p>我做桌面软件，也用代码画画。</p>
+          <p>a1meon <span>软件开发与视觉创作</span></p>
+          <p>我为 Windows 和 macOS 开发桌面应用，也为影像创作者设计分镜工具。</p>
           <p>
-            硬盘里突然少掉的几十个
-            GB，拼图边缘多出来的一列像素，两个镜头之间换了位置的道具。我给这些小麻烦各做了一个工具。
-          </p>
-          <p>
-            这个网站是我的另一张工作台。首页的六个形状取自我的名字，往下滚，组成它们的薄片还会搭出四件工具。
+            《余像》《干涉》《漂移》在浏览器中实时生成。我用代码设定线条与粒子的运动规律，观看者决定构图和定格的时机。
           </p>
         </div>
       </div>
       <div class="contact">
         <a href="mailto:3354901972@qq.com"
-          >发邮件 <svg class="icon"><use href="#arrow" /></svg
+          >Email <svg class="icon"><use href="#arrow" /></svg
         ></a>
         <a href="https://github.com/a1meon" target="_blank" rel="noopener"
           >GitHub <svg class="icon"><use href="#arrow" /></svg
@@ -263,7 +265,7 @@
           >Bilibili <svg class="icon"><use href="#arrow" /></svg
         ></a>
         <a href="#top" class="backtop"
-          >回到顶部<svg class="icon"><use href="#arrow" /></svg
+          >返回顶部<svg class="icon"><use href="#arrow" /></svg
         ></a>
       </div>
       <div class="signature" aria-hidden="true">a1meon</div>
@@ -288,8 +290,8 @@
       <div class="exhibit-controls">
         <p></p>
         <button id="pause">暂停</button
-        ><button id="export">
-          保存 PNG <svg class="icon"><use href="#arrow" /></svg>
+        ><button id="export" title="导出当前画面，长边 3000 像素">
+          导出 PNG <svg class="icon"><use href="#arrow" /></svg>
         </button>
       </div>
     </dialog>

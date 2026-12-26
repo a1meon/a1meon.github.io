@@ -79,6 +79,7 @@ function read(id) {
   heading.id = 'read-title';
   const lead = element('p', entry.lead);
   lead.className = 'lead';
+  article.classList.toggle('note', !project);
   article.replaceChildren(heading, lead);
   $('.reader-bar span').textContent = entry.label;
   if (project) {
@@ -94,9 +95,9 @@ function read(id) {
   if (project) {
     if (project.release)
       links.append(
-        link('查看发行版', 'https://github.com/a1meon/' + project.release + '/releases/latest'),
+        link('版本与下载', 'https://github.com/a1meon/' + project.release + '/releases/latest'),
       );
-    links.append(link('GitHub 项目', items[index].href));
+    links.append(link('GitHub 仓库', items[index].href));
   } else links.append(link(...entry.link));
   article.append(links);
   if (!reader.open) reader.showModal();
@@ -199,9 +200,11 @@ function openPrint(i) {
   hovered = -1;
   reset(i);
   $('#display-title').textContent = gallery[i].querySelector('b').textContent;
-  $('.exhibit-controls p').textContent = ['移动改变光线的弯曲幅度', '拖动改变干涉中心', '拖动旋转粒子云'][
-    i
-  ];
+  $('.exhibit-controls p').textContent = [
+    '拖动调整光带的形态与倾角',
+    '拖动改变干涉中心的位置',
+    '拖动旋转粒子云',
+  ][i];
   setPlaying(!reduced.matches);
   if (!exhibit.open) exhibit.showModal();
   draw(artwork, i, state);
