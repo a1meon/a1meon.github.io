@@ -1,6 +1,6 @@
 import { cover } from './editions.js';
 import { draw } from './prints.js';
-import { notes, projects } from './catalog.js';
+import { notes, projects } from './catalog.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const items = [...document.querySelectorAll('.project')];
@@ -52,6 +52,54 @@ $('#project-art').onclick = () => {
   if (!document.documentElement.classList.contains('journey')) items[selected].click();
 };
 projectCover(0);
+
+// Turn the opening contact sheet into shortcuts, using each work's own renderer.
+let fromReel = false;
+const reel = $('.reel');
+const coverSource = document.createElement('canvas');
+[...items, ...gallery].forEach((item, i) => {
+  const { id } = item.dataset;
+  const thumb = document.createElement('a');
+  thumb.href = '#' + id;
+  thumb.setAttribute('aria-label', projects[id]?.title || item.querySelector('b').textContent);
+  thumb.addEventListener('click', (e) => {
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) fromReel = true;
+  });
+  const tile = document.createElement('canvas');
+  tile.setAttribute('aria-hidden', 'true');
+  if (projects[id]) {
+    cover(coverSource, i);
+    tile.width = tile.height = 256;
+    tile.getContext('2d').drawImage(coverSource, 0, 0, 256, 256);
+  } else {
+    const n = i - items.length;
+    draw(tile, n, { time: initial[n], x: 0, y: 0, ratio: 1.25 }, 228);
+  }
+  thumb.append(tile);
+  reel.append(thumb);
+});
+coverSource.width = 0;
+
+const email = $('.contact a[href^="mailto:"]');
+let copyTimeout;
+$('#copy').onclick = async () => {
+  const status = $('#copy span');
+  clearTimeout(copyTimeout);
+  try {
+    await navigator.clipboard.writeText(email.href.slice(7));
+    status.textContent = '邮箱已复制';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = '已选中邮箱，请手动复制';
+  }
+  copyTimeout = setTimeout(() => {
+    status.textContent = '';
+  }, 2400);
+};
 
 function element(tag, text) {
   const item = document.createElement(tag);
@@ -247,10 +295,12 @@ for (const dialog of [reader, exhibit]) {
       dialog === reader
         ? projectIds.includes(id) || noteIds.includes(id)
         : gallery.some((item) => item.dataset.id === id);
+    const origin = fromReel;
+    fromReel = false;
     if (isCurrent) {
       const back = projectIds.includes(id) ? '#work' : noteIds.includes(id) ? '#notes' : '#lab';
-      history.replaceState(null, '', back);
-      if (scrollY < innerHeight * 0.3) $(back).scrollIntoView({ behavior: 'instant' });
+      history.replaceState(null, '', origin ? '#top' : back);
+      if (!origin && scrollY < innerHeight * 0.3) $(back).scrollIntoView({ behavior: 'instant' });
       document.title = baseTitle;
     }
   });

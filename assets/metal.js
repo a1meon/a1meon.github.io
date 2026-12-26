@@ -55,7 +55,13 @@ export function lamella() {
 
 export function metal() {
   return new ShaderMaterial({
-    uniforms: { pigment: { value: 0 }, loose: { value: 0 }, steel: { value: 0 }, coat: { value: 0 } },
+    uniforms: {
+      lime: { value: 1 },
+      pigment: { value: 1 },
+      loose: { value: 0 },
+      steel: { value: 0 },
+      coat: { value: 0 },
+    },
     vertexShader: `
       varying vec3 vNormal, vEye, vLocal;
       varying float vId;
@@ -73,7 +79,7 @@ export function metal() {
     fragmentShader: `
       varying vec3 vNormal, vEye, vLocal;
       varying float vId;
-      uniform float pigment, loose, steel, coat;
+      uniform float pigment, loose, steel, coat, lime;
 
 
       float strip(float h, float x, float w, float f){
@@ -114,6 +120,14 @@ export function metal() {
         vec3 tint=mix(blue,red,smoothstep(1.,2.,pigment));
         float chroma=abs(pigment-1.);
         col=mix(col,col*tint*1.3+tint*.085,chroma*clamp(ink,.0,1.));
+        // A fluorescent softbox, reflected through the silver finish.
+        float green=smoothstep(-.42,.31,-R.y+.48*R.z+.21*N.x);
+        green=clamp(green+.26*(1.-ao)+.08*sin(vId*.21),0.,1.);
+        vec3 gel=vec3(.51,1.,.16);
+        vec3 silver=mirror*vec3(.96,.985,1.)+vec3(.018);
+        vec3 neon=mix(silver, gel*(.12+mirror.g*.88),green);
+        neon+=gel*.38*strip(R.z+.35*R.x,.25,.02,.17);
+        col=mix(col,neon,lime);
         vec3 lacquer=tint*(.43+.37*N.y+.14*N.x)+.52*mirror;
         lacquer+=vec3(.08,.105,.117)*max(0.,N.y);
         col=mix(col,lacquer,coat*.81);

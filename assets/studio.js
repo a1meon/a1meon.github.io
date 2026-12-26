@@ -13,8 +13,8 @@ import {
   CanvasTexture,
 } from './lib/three.js';
 import { COUNT, shape, names, projectShapes } from './forms.js';
-import { lamella, metal } from './metal.js';
-import { connectJourney, journey } from './journey.js';
+import { lamella, metal } from './metal.js?v=3';
+import { connectJourney, journey } from './journey.js?v=3';
 
 const { sin, cos, exp, PI } = Math;
 const clamp = (t) => Math.min(1, Math.max(t, 0));
@@ -27,28 +27,29 @@ const across = new Vector3(1, 0, 0);
 function lettering() {
   const image = document.createElement('canvas');
   image.width = 4096;
-  image.height = 960;
+  image.height = 1280;
   const ctx = image.getContext('2d');
-  const text = 'a1meon';
-  ctx.font = '730 950px Archivo, sans-serif';
-  ctx.letterSpacing = '-68px';
-  const box = ctx.measureText(text);
-  const height = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent;
-  const width = box.actualBoundingBoxLeft + box.actualBoundingBoxRight + 8;
-  ctx.scale(image.width / width, image.height / (height + 8));
-  ctx.fillText(text, box.actualBoundingBoxLeft + 4, box.actualBoundingBoxAscent + 4);
+  const text = 'A1MEON';
+  ctx.font = '850 950px Archivo, sans-serif';
+  // Fit the ink of each glyph separately. These boundaries also serve hit testing
+  // and the staggered entrance in the fragment shader.
+  const widths = [1.04, 0.61, 1.22, 0.88, 1.03, 1.05];
+  const gap = 32;
+  const unit = (image.width - gap * (text.length - 1)) / widths.reduce((a, b) => a + b);
   const stops = [0];
-  for (let i = 1; i < text.length; i++) {
-    const prev = ctx.measureText(text.slice(0, i));
-    const next = ctx.measureText(text.slice(i));
-    stops.push(
-      (box.actualBoundingBoxLeft +
-        4 +
-        (prev.actualBoundingBoxRight + prev.width - next.actualBoundingBoxLeft) / 2) /
-        width,
-    );
+  let x = 0;
+  for (let i = 0; i < text.length; i++) {
+    const box = ctx.measureText(text[i]);
+    const ink = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
+    const height = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent;
+    ctx.save();
+    ctx.translate(x + 1, 1);
+    ctx.scale((widths[i] * unit - 2) / ink, (image.height - 2) / height);
+    ctx.fillText(text[i], box.actualBoundingBoxLeft, box.actualBoundingBoxAscent);
+    ctx.restore();
+    x += widths[i] * unit + gap;
+    stops.push(i === text.length - 1 ? 1 : (x - gap / 2) / image.width);
   }
-  stops.push(1);
   const mask = document.createElement('canvas');
   mask.width = 800;
   mask.height = 190;
@@ -61,6 +62,8 @@ function lettering() {
     uniforms: {
       type: { value: new CanvasTexture(image) },
       show: { value: 1 },
+      enter: { value: 0 },
+      cuts: { value: stops.slice(1, 6) },
       left: { value: -1 },
       right: { value: -1 },
       hover: { value: 0 },
@@ -74,11 +77,16 @@ function lettering() {
     fragmentShader: `
       varying vec2 tex;
       uniform sampler2D type;
-      uniform float show,hover,left,right;
+      uniform float show,hover,left,right,enter;
+      uniform float cuts[5];
       void main(){
-        float mask=texture2D(type,tex).a;
+        float column=0.;
+        for(int i=0;i<5;i++) column+=step(cuts[i],tex.x);
+        float lift=1.-clamp((enter-column*.061)/.695,0.,1.);
+        float y=tex.y+lift*lift*lift;
+        float mask=texture2D(type,vec2(tex.x,y)).a * (1.-step(1.,y));
         float hit=step(left,tex.x)*step(tex.x,right)*hover;
-        vec3 tint=mix(vec3(.058,.058,.064),vec3(.145,.27,1.),hit);
+        vec3 tint=mix(vec3(.985,.985,.975),vec3(.647,1.,.286),hit);
         gl_FragColor=vec4(tint,show*mask);
       }`,
   });
@@ -110,7 +118,7 @@ export async function studio(canvas) {
   blades.frustumCulled = false;
   blades.instanceMatrix.setUsage(DynamicDrawUsage);
   scene.add(blades);
-  await document.fonts.load('730 120px Archivo');
+  await document.fonts.load('850 120px Archivo');
   const letters = lettering();
   scene.add(letters.mesh);
   const frames = names.map((_, i) => shape(i));
@@ -133,13 +141,18 @@ export async function studio(canvas) {
     hold: 0,
     down: false,
     focus: false,
-    pigment: 0,
+    pigment: 3,
     active: false,
     drift: 0,
     reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
   };
-  const shadow = document.querySelector('.shadow');
+  const mast = document.querySelector('#stage h1');
+  let baseY = 0.6;
+  let formY = 0,
+    formTarget = 0;
   const word = letters.mesh;
+  const letteringZ = 0.16;
+  const planeScale = 1 - letteringZ / 9;
   const title = word.material.uniforms;
   let wordW = 1,
     wordH = 1,
@@ -153,15 +166,12 @@ export async function studio(canvas) {
     camera.updateMatrixWorld();
     const H = 2 * camera.position.z * Math.tan((camera.fov * PI) / 360);
     const W = H * camera.aspect;
-    zoom = Math.min(H * 0.227, W * 0.253);
-    // On narrow screens the name sits above the widest part of the sculpture.
-    const portrait = clamp((1.08 - camera.aspect) * 2.1);
-    wordW = 0.928;
-    wordH = Math.min(0.175 * camera.aspect, 0.325);
-    offset = 0.015 + portrait * 0.195;
-    word.position.set(0, offset * H * 0.936, 0.58);
-    word.scale.set(0.936 * wordW * W, 0.936 * wordH * H, 1);
-    shadow.style.top = 50 + Math.min(35, (zoom / H) * 154) + '%';
+    zoom = Math.min(H * (w <= 740 && h <= 730 ? 0.189 : 0.201), W * 0.259);
+    wordW = mast.offsetWidth / w;
+    wordH = mast.offsetHeight / h;
+    offset = 0.5 - mast.offsetTop / h - wordH / 2;
+    baseY = Math.min(0.586, 0.42 + ((mast.offsetTop + mast.offsetHeight) / h) * 0.392);
+    word.scale.set(planeScale * wordW * W, planeScale * wordH * H, 1);
     const quality = Math.min(2, Math.max(1.5, devicePixelRatio), Math.sqrt(3550000 / (w * h)));
     renderer.setPixelRatio(quality);
     renderer.setSize(w, h, false);
@@ -203,6 +213,7 @@ export async function studio(canvas) {
   connectJourney();
   let inView = true;
   let renderedAt = -100;
+  const entered = performance.now();
   const overlays = [...document.querySelectorAll('dialog')];
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
@@ -210,6 +221,7 @@ export async function studio(canvas) {
   function render(now) {
     if (!inView || document.hidden || overlays.some((d) => d.open)) return;
     const interacting =
+      title.enter.value < 1 ||
       view.down ||
       view.active ||
       phase < 1 ||
@@ -253,13 +265,19 @@ export async function studio(canvas) {
     progress += (journey.scroll - progress) * (1 - exp(-dt * 19));
     if (!enabled || Math.abs(progress - journey.scroll) < 0.0004) progress = journey.scroll;
     const scroll = progress;
-    const cross = ease((scroll - 0.08) / 0.74);
+    const cross = ease((scroll - 0.31) / 0.55);
     const rest = 1 - cross,
       travel = sin(PI * cross);
-    const flight = ease(scroll / 0.765);
+    const flight = ease((scroll - 0.31) / 0.56);
+    const push = ease(scroll / 0.32) * (1 - ease((scroll - 0.32) / 0.4));
+    formY += (formTarget - formY) * smooth;
+    const y0 = mix(baseY - formY, 0.5, focus + (1 - focus) * ease(scroll / 0.36));
+    // Keep the sculpture in the gap between the two words until its frame arrives.
+    const landing = mix(Math.min(journey.y, h * 0.56), journey.y, ease((scroll - 0.76) / 0.24));
+    const centerY = mix(h * y0, landing, flight);
     const H = 2 * camera.position.z * Math.tan((camera.fov * PI) / 360);
     const ox = (w * 0.5 - journey.x) * flight,
-      oy = (h * 0.5 - journey.y) * flight;
+      oy = h * 0.5 - centerY;
     if (ox !== offX || oy !== offY || w !== prevW || h !== prevH) {
       camera.setViewOffset(w, h, ox, oy, w, h);
       offX = ox;
@@ -276,20 +294,26 @@ export async function studio(canvas) {
     const morph = clamp((mode - index - 0.18) / 0.64);
     const k = ease(morph);
     const projectColor = mix(pigments[index], pigments[index + 1], k);
-    const titleScale = 1 + 0.52 * ease(scroll / 0.55);
-    word.scale.set(0.936 * wordW * H * camera.aspect * titleScale, 0.936 * wordH * H * titleScale, 1);
-    word.position.x = (ox / w) * H * camera.aspect * 0.936;
-    word.position.y = (offset + 0.68 * scroll) * H * 0.936;
-    word.visible = scroll < 0.56;
-    title.show.value =
-      (1 - ease((scroll - 0.13) / 0.43)) * (1 - focus) * (1 - clamp(spread * 1.7)) * (1 - 0.54 * drift);
-    uniforms.pigment.value += (mix(view.pigment, projectColor, cross) - uniforms.pigment.value) * smooth;
+    const lift = enabled ? scrollY / h : 0;
+    word.position.set(
+      (ox / w) * H * camera.aspect * planeScale,
+      (offset - oy / h + lift) * H * planeScale,
+      letteringZ,
+    );
+    word.visible = lift < 0.51;
+    title.enter.value =
+      title.enter.value === 1 || view.reduced || scrollY > 0 ? 1 : clamp((now - entered) / 880);
+    title.show.value = (1 - focus) * (1 - clamp(spread * 1.7)) * (1 - 0.63 * drift);
+    const lime = view.pigment === 3;
+    uniforms.lime.value += ((lime ? 1 - cross : 0) - uniforms.lime.value) * smooth;
+    uniforms.pigment.value +=
+      (mix(lime ? 1 : view.pigment, projectColor, cross) - uniforms.pigment.value) * smooth;
     uniforms.steel.value += (cross * (index === 2 ? 1 - k : 0) - uniforms.steel.value) * smooth;
     uniforms.loose.value = clamp(spread + cross * 0.78);
     uniforms.coat.value = cross * (index === 0 ? 1 : index === 1 ? 1 - k : 0);
     const sway = view.reduced ? 0 : 1;
     // A single camera follows the sculpture all the way into the project index.
-    const targetSize = ((H * Math.min(journey.w, journey.h)) / h) * 0.215;
+    const targetSize = ((H * Math.min(journey.w, journey.h)) / h) * 0.252;
     const roll = sin(PI * k);
     const pitch = mix([0.5, 0.38, 0.05, 0.12][index], [0.38, 0.05, 0.12, 0][index], k);
     const yaw = mix([-0.72, -0.35, 0.18, 0.24][index], [-0.35, 0.18, 0.24, 0][index], k);
@@ -306,14 +330,11 @@ export async function studio(canvas) {
     );
     const fit = mix([0.87, 0.99, 1, 1][index], [0.99, 1, 1, 1][index], k);
     blades.scale.setScalar(
-      mix(zoom * (1 + focus * 0.12 - 0.28 * spread), targetSize * fit, cross) *
+      mix(zoom * (1 + focus * 0.12 + 1.13 * push - 0.28 * spread), targetSize * fit, cross) *
         (1 - 0.17 * travel - 0.09 * roll),
     );
     blades.position.y = rest * (0.053 + 0.038 * sin(time * 0.99)) + 0.054 * cross;
     blades.updateMatrix();
-    shadow.style.opacity = String(
-      (1 - ease(scroll / 0.18)) * Math.max(0.1, 1 - 0.5 * spread - 0.12 * sin(time * 0.99)),
-    );
     let overMetal = false;
     for (let i = 0; i < COUNT; i++) {
       const u = i / COUNT,
@@ -408,6 +429,8 @@ export async function studio(canvas) {
         start[i].q.copy(q);
         start[i].s.copy(s);
       });
+      // Impulse extends further below its centre than the other forms.
+      formTarget = index === 1 ? 0.038 : 0;
       end = frames[index];
       phase = 0;
       this.reset();

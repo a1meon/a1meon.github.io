@@ -1,11 +1,12 @@
-import { studio } from './studio.js';
+import { studio } from './studio.js?v=3';
 import { names } from './forms.js';
 import { setSound, touchSound } from './foley.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
 const canvas = $('#art');
-const menu = $('#menu');
+const masthead = $('#stage h1');
+const bar = $('header');
 const label = $('#name');
 const materials = [...document.querySelectorAll('#palette button')];
 let current = 0,
@@ -62,19 +63,12 @@ $('#home').onclick = () => {
 $('#next').onclick = () => choose(current + 1);
 $('#prev').onclick = () => choose(current - 1);
 $('#focus').onclick = () => setFocusMode(!view.focus);
-function menuState(open) {
-  menu.setAttribute('aria-expanded', open);
-  root.classList.toggle('menu-open', open);
-}
-menu.onclick = () => menuState(!root.classList.contains('menu-open'));
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('#menu')) menuState(false);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') menuState(false);
-});
 function header() {
+  const baseline = masthead.offsetTop + masthead.offsetHeight;
+  bar.style.setProperty('--shift', Math.min(scrollY, baseline + 1) + 'px');
+  root.classList.toggle('docked', scrollY >= baseline - 1);
   root.classList.toggle('scrolled', scrollY > 30);
+  canvas.tabIndex = scrollY > 30 ? -1 : 0;
   const section = ['work', 'lab', 'notes', 'about'].findLast(
     (id) => document.getElementById(id).getBoundingClientRect().top < innerHeight * 0.4,
   );
@@ -84,6 +78,7 @@ function header() {
 }
 header();
 window.addEventListener('scroll', header, { passive: true });
+window.addEventListener('resize', header);
 
 $('#sound').onclick = () => {
   if (!soundOn && !setSound(true)) return;
@@ -93,9 +88,9 @@ $('#sound').onclick = () => {
   feedback('tap');
 };
 materials.forEach(
-  (button, i) =>
+  (button) =>
     (button.onclick = () => {
-      view.pigment = i;
+      view.pigment = Number(button.dataset.pigment);
       materials.forEach((b) => b.setAttribute('aria-pressed', b === button));
       feedback('tap');
     }),

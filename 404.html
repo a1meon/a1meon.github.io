@@ -6,14 +6,15 @@
     <meta name="robots" content="noindex" />
     <title>404 — a1meon</title>
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/stage.css" />
+    <link rel="stylesheet" href="/assets/stage.css?v=3" />
     <style>
       body {
         display: grid;
         grid-template-rows: auto 1fr auto;
         min-height: 100svh;
         padding: var(--gutter);
-        background: #efefed;
+        background: var(--night);
+        color: var(--paper);
       }
       main {
         display: grid;
@@ -25,9 +26,12 @@
         position: static;
         transform: none;
         font-size: min(42vw, 48vh);
-        color: #2446ed;
+        color: var(--accent);
+        font-family: Archivo, sans-serif;
+        font-weight: 820;
+        font-stretch: 66%;
         line-height: 0.94;
-        letter-spacing: -0.085em;
+        letter-spacing: -0.02em;
         padding-right: 0.085em;
       }
       p {
@@ -46,7 +50,7 @@
       nav {
         display: flex;
         justify-content: space-between;
-        border-top: 1px solid #1112;
+        border-top: 1px solid #fff5;
         padding: 20px 0;
       }
       nav a:hover {
