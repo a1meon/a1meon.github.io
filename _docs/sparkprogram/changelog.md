@@ -8,11 +8,28 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/sparkprogram.json。 -->
 
-当前最新版本：**0.17.0**。内容来自 [GitHub 仓库](https://github.com/a1meon/sparkprogram-mcp)，新版本发布后会自动出现在这里。
+当前最新版本：**0.17.1**。内容来自 [GitHub 仓库](https://github.com/a1meon/sparkprogram-mcp)，新版本发布后会自动出现在这里。
 
 这个仓库没有单独的发行页，日志按提交记录里的版本号整理。
 
-<LiveLog id="sparkprogram" latest="0.17.0" />
+<LiveLog id="sparkprogram" latest="0.17.1" />
+
+<section class="rel"><div class="rel-head">
+
+## 0.17.1 {#v0-17-1}
+
+<p class="when"><time>2026-12-29</time> <a href="https://github.com/a1meon/sparkprogram-mcp/commit/7f088542fee04c236805f58dca31f36a037ef763" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
+
+**多段生成互不覆盖，同集共用会话，回传后自动看片**
+
+- 每段各自保留草稿和确认凭据，准备下一段不再让上一段作废，回执列出尚未提交和尚未回传的段
+- 同一项目同一集自动沿用同一会话，分不清时先询问，用户明确要求时才另建
+- 新增 spark_watch，成片回传后在线取帧看片并说出问题，需要本地文件时自动存临时目录
+- 用户提出意见后只按意见改，不重复看片，不再询问
+
+</div></section>
 
 <section class="rel"><div class="rel-head">
 

@@ -2,8 +2,15 @@
  "id": "sparkprogram",
  "name": "SparkProgram MCP",
  "repo": "a1meon/sparkprogram-mcp",
- "latest": "0.17.0",
+ "latest": "0.17.1",
  "versions": [
+  {
+   "v": "0.17.1",
+   "date": "2026-12-29",
+   "title": "多段生成互不覆盖，同集共用会话，回传后自动看片",
+   "notes": "- 每段各自保留草稿和确认凭据，准备下一段不再让上一段作废，回执列出尚未提交和尚未回传的段\n- 同一项目同一集自动沿用同一会话，分不清时先询问，用户明确要求时才另建\n- 新增 spark_watch，成片回传后在线取帧看片并说出问题，需要本地文件时自动存临时目录\n- 用户提出意见后只按意见改，不重复看片，不再询问",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/7f088542fee04c236805f58dca31f36a037ef763"
+  },
   {
    "v": "0.17.0",
    "date": "2026-12-29",
