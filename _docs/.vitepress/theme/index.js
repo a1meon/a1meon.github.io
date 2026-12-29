@@ -4,6 +4,7 @@ import Layout from './Layout.vue';
 import LiveLog from './LiveLog.vue';
 import Downloads from './Downloads.vue';
 import Home from './Home.vue';
+import NoteList from './NoteList.vue';
 
 export default {
   extends: DefaultTheme,
@@ -12,5 +13,6 @@ export default {
     app.component('LiveLog', LiveLog);
     app.component('Downloads', Downloads);
     app.component('Home', Home);
+    app.component('NoteList', NoteList);
   },
 };

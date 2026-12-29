@@ -49,14 +49,15 @@ function page(src, id, latest) {
     .replace(/<p class="credit">([\s\S]*?)<\/p>/g, (_, t) => t.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, '[$2]($1)'))
     .replace(/^::: (warning|danger) (.*)\n([\s\S]*?)\n:::$/gm, (_, k, t, body) => `<callout emoji="${k === 'danger' ? '❗' : '⚠️'}" background-color="light-${k === 'danger' ? 'red' : 'yellow'}">\n\n**${t}**\n\n${body}\n\n</callout>`)
     .replace(/!\[([^\]]*)\]\(\/img\/([^)]+)\)/g, '![$1](@./public/img/$2)')
-    .replace(/\]\(\.\/guide\)/g, `](${SITE}/${id}/guide.html)`)
+    .replace(/\]\(\.\/(guide|prompt)(#[^)]*)?\)/g, (_, p, h = '') => `](${SITE}/${id}/${p}.html${h})`)
+    .replace(/\]\(\/notes\/([\w-]*)\)/g, (_, n) => `](${SITE}/notes/${n ? n + '.html' : ''})`)
     .replace(/\]\(\/([a-z]+)\/\)/g, `](${SITE}/$1/)`))).trim();
 }
 
 // 每个单元是一个二级标题加正文：两页教程和一份更新日志。
 const products = await Promise.all(Object.entries(PRODUCTS).map(async ([id, p]) => {
   const d = await json(`${root}data/${id}.json`);
-  const pages = await Promise.all(['index', 'guide'].map(async (f) => {
+  const pages = await Promise.all((id === 'seedance' ? ['index', 'guide', 'prompt'] : ['index', 'guide']).map(async (f) => {
     const src = await text(`${id}/${f}.md`);
     return { key: `${id}/${f}`, head: src.match(/^# (.*)$/m)[1], body: page(src, id, d.latest) };
   }));
@@ -99,15 +100,31 @@ const outline = async () => {
     return { level: +l, id, t, h1 };
   });
 };
-for (const u of changed) {
-  const list = await outline();
-  const at = list.findIndex((x) => x.level === 2 && x.h1 === u.p.name && x.t === u.head);
-  if (at < 0) throw new Error(`飞书文档里找不到「${u.p.name} ${u.head}」的标题，请确认标题没有被改过`);
-  // 先插入新正文，再删旧正文，中途失败也不会丢内容。
+const section = async (list, at) => { // 一个二级标题下面的所有内容块
   const { document } = await lark(['+fetch', '--doc', state.doc, '--scope', 'section', '--start-block-id', list[at].id, '--detail', 'with-ids']);
-  const old = topIds(document.content).filter((x) => x !== list[at].id && x !== list[at + 1]?.id);
-  await lark(['+update', '--doc', state.doc, '--command', 'block_insert_after', '--block-id', list[at].id], u.body);
-  if (old.length) await lark(['+update', '--doc', state.doc, '--command', 'block_delete', '--start-block-id', old[0], '--end-block-id', old.at(-1)]);
+  return topIds(document.content).filter((x) => x !== list[at].id && x !== list[at + 1]?.id);
+};
+const insert = (id, text) => lark(['+update', '--doc', state.doc, '--command', 'block_insert_after', '--block-id', id], text);
+for (const u of changed) {
+  const list = await outline(), mine = (x) => x.level === 2 && x.h1 === u.p.name;
+  let at = list.findIndex((x) => mine(x) && x.t === u.head);
+  // 先插入新正文，再删旧正文，中途失败也不会丢内容。
+  if (at >= 0) {
+    const old = await section(list, at);
+    await insert(list[at].id, u.body);
+    if (old.length) await lark(['+update', '--doc', state.doc, '--command', 'block_delete', '--start-block-id', old[0], '--end-block-id', old.at(-1)]);
+  } else if (u.key in state.hashes) { // 页面标题改了名：文档里对不上的那个标题就是它
+    at = list.findIndex((x) => mine(x) && !u.p.units.some((y) => y.head === x.t));
+    if (at < 0) throw new Error(`飞书文档里找不到「${u.p.name} ${u.head}」的标题，请确认标题没有被改过`);
+    const old = await section(list, at);
+    await insert(old.at(-1) || list[at].id, unit(u));
+    await lark(['+update', '--doc', state.doc, '--command', 'block_delete', '--start-block-id', list[at].id, '--end-block-id', old.at(-1) || list[at].id]);
+  } else { // 新页面：接在上一页后面
+    const before = u.p.units[u.p.units.indexOf(u.p.units.find((y) => y.key === u.key)) - 1];
+    at = list.findIndex((x) => mine(x) && x.t === before?.head);
+    if (at < 0) throw new Error(`飞书文档里找不到「${u.p.name} ${before?.head}」，没法确定「${u.head}」放在哪`);
+    await insert((await section(list, at)).at(-1) || list[at].id, unit(u));
+  }
   state.hashes[u.key] = hashes[u.key];
   for (const k of Object.keys(state.hashes)) if (!(k in hashes)) delete state.hashes[k];
   await writeFile(STATE, JSON.stringify(state, null, 1));

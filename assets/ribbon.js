@@ -86,7 +86,7 @@ function program(gl) {
 }
 
 // edges：各列边界（0 到 1）。layout(w, h)：缎带在画布里的位置，像素，左上角为原点。
-export function ribbon(canvas, { edges = [0, 1], picture = false, layout, ink = [0.97, 0.97, 0.957], tint = [1.0,0.302,0.18], depth = 0.24, still = false }) {
+export function ribbon(canvas, { edges = [0, 1], picture = false, layout, ink = [0.97, 0.97, 0.957], tint = [0.102, 0.235, 1], depth = 0.24, still = false }) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!gl) throw new Error('WebGL2 unavailable');
   const cols = edges.length - 1;

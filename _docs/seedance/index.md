@@ -68,4 +68,4 @@ git clone https://github.com/a1meon/seedance25-director.git ~/.claude/skills/see
 3. 按「本段需要上传」的顺序上传素材。标了「未上传，请补」的，是跨段保持一致需要、你还没给的图。
 4. 记下**段落 ID**，以后修改和续写都靠它。
 
-接下来看[使用指南](./guide)，里面有打戏、续写、修改和白模的用法。
+接下来看[使用方法](./guide)：分镜你来定，或者交给 AI 来定，两种写法都有例子。想知道 Seedance 吃哪一套写法，看[提示词指南](./prompt)。

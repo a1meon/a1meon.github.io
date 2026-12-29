@@ -33,13 +33,13 @@ function afterimage(g, w, h, t, x, y) {
 
 function moire(g, w, h, t, x, y) {
   const d = Math.min(w, h);
-  g.fillStyle = '#ff4a1c';
+  g.fillStyle = '#2b4bff';
   g.fillRect(-w / 2, -h / 2, w, h);
   g.scale(d, d);
   g.rotate(-0.47);
   const extent = (Math.hypot(w, h) / d) * 0.52;
   // Two slightly detuned fields of engraved curves. Interference is optical.
-  g.strokeStyle = '#17130f';
+  g.strokeStyle = '#080a18';
   const a = 0.14 * sin(t * 0.46) + x * 0.71,
     b = 0.13 * cos(0.51 * t) + y * 0.71;
   for (let layer = 0; layer < 2; layer++) {

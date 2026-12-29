@@ -40,7 +40,7 @@ export function parseReleases(list, name) {
     date: r.published_at.slice(0, 10),
     title: '',
     notes: (r.body || '').replace(/\r/g, '').split('\n')
-      .filter((l) => !/^\s*\|/.test(l) && !/^SHA-256/.test(l) && !new RegExp(`^#\\s+${name}\\s`).test(l))
+      .filter((l) => !/^\s*\|/.test(l) && !/^SHA-256/.test(l) && !/^\*\*下载 .*\*\*$/.test(l) && !new RegExp(`^#\\s+${name}\\s`).test(l))
       .join('\n').replace(/^#{1,3}\s+(.+)$/gm, '**$1**').replace(/\n{3,}/g, '\n\n').trim(),
     url: r.html_url,
   }));
@@ -56,13 +56,43 @@ export async function parseCommits(commits, repo, versionAt) {
     const v = m ? m[1] : (await versionAt(c.sha)) || current;
     const body = rest.filter((l) => l.trim() && !/^Co-Authored-By:/i.test(l)).join('\n');
     if (!groups.has(v)) groups.set(v, { v, date: c.commit.author.date.slice(0, 10), title: m ? m[2] : subject, notes: body, url: c.html_url });
-    else groups.get(v).notes += `\n\n**后续改进：${subject}**\n\n${body}`;
+    else if (!/^update readme/i.test(subject)) groups.get(v).notes += `\n\n**后续改进：${subject}**\n\n${body}`;
     current = v;
   }
   return [...groups.values()].reverse().map((g) => ({ ...g, notes: g.notes.trim() }));
 }
 
+// 列表里显示的一句话：标题取第一个分句，没有标题就从说明里找。
+export function brief(x) {
+  let t = x.title.replace(/（[^（）]*(?:\.md|\.py|\.html|第 ?\d|--|\d\.\d)[^（）]*）/g, '');
+  if (!t) {
+    const lines = x.notes.split('\n').map((l) => l.trim());
+    const from = lines.findIndex((l) => /^\*\*新增\*\*$/.test(l));
+    const heads = from < 0 ? [] : lines.slice(from + 1, lines.findIndex((l, i) => i > from && /^\*\*/.test(l)) >>> 0).map((l) => l.match(/^[-*] ([^：:]{2,12})[：:]/)?.[1]).filter(Boolean);
+    t = heads.length ? heads.join('、') : (lines.map((l) => l.replace(/^[-*>\s]+|\*\*/g, '').trim()).find((l) => l.length > 8 && !/^下载 /.test(l)) || '');
+    t = t.replace(/^轻图 [\d.]+ /, '');
+  }
+  t = t.split(/[；。]/)[0];
+  const [a] = t.split('——');
+  t = (a.length >= 4 ? a : t).replace(/`/g, '').trim();
+  // 太长就只留前几个分句。
+  if (t.length > 30) t = t.split(/(?<=，)/).reduce((s, p) => (s && (s + p).length > 30 ? s : s + p), '').replace(/，$/, '');
+  return t;
+}
+
+// 标题里没有放进那句话的部分，展开后显示。
+export function rest(x) {
+  const full = x.title.replace(/。$/, ''), text = brief(x);
+  return full === text ? '' : full.startsWith(text) ? full.slice(text.length).replace(/^[；。，：—\s]+/, '') : full;
+}
+
 export async function load(id) {
+  const list = await fetchAll(id);
+  // 轻图把「摸鱼玩具」改叫「解压工具」，旧的发行说明也按新名字显示。
+  return id === 'qingtu' ? list.map((x) => ({ ...x, notes: x.notes.replace(/摸鱼玩具/g, '解压工具') })) : list;
+}
+
+async function fetchAll(id) {
   const { repo, kind, name } = PRODUCTS[id];
   if (kind === 'changelog') return parseChangelog(await get(`https://raw.githubusercontent.com/${repo}/main/CHANGELOG.md`, 'text'), repo);
   if (kind === 'releases') return parseReleases(await get(`https://api.github.com/repos/${repo}/releases?per_page=100`), name);

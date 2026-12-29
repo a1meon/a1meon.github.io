@@ -3,7 +3,8 @@ import { defineConfig } from 'vitepress';
 
 const group = (id, text) => ({ text, items: [
   { text: '安装', link: `/${id}/` },
-  { text: '使用指南', link: `/${id}/guide` },
+  { text: id === 'seedance' ? '使用方法' : '使用指南', link: `/${id}/guide` },
+  ...(id === 'seedance' ? [{ text: '提示词指南', link: '/seedance/prompt' }] : []),
   { text: '更新日志', link: `/${id}/changelog` },
 ] });
 const sidebar = [group('seedance', 'Seedance 导演 Skill'), group('sparkprogram', 'SparkProgram MCP'), group('qingtu', '轻图'), group('voluma', 'Voluma')];
@@ -32,17 +33,19 @@ const images = (md) => {
 export default defineConfig({
   lang: 'zh-CN',
   title: 'a1meon 文档',
-  description: 'Seedance 导演 Skill、SparkProgram MCP、轻图和 Voluma 的使用教程与更新日志',
+  description: 'Seedance 导演 Skill、SparkProgram MCP、轻图和 Voluma 的使用教程、更新日志和笔记',
   base: '/docs/',
   outDir: '../docs',
   cleanUrls: false,
   lastUpdated: false,
-  srcExclude: ['README.md'],
+  srcExclude: ['README.md', 'home.md', '.removed/**'],
+  ignoreDeadLinks: true, // 找不到的链接由编辑器在保存时提醒
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/mark.svg' }]],
   markdown: { image: { lazyLoading: true }, config: images },
-  vite: { build: { rollupOptions: { output: { chunkFileNames: (c) => `assets/chunks/${clean(c.name)}.[hash].js` } } } },
+  vite: { server: { fs: { allow: ['..'] } }, optimizeDeps: { include: ['codemirror', '@codemirror/lang-markdown', '@codemirror/state', '@codemirror/view', '@codemirror/commands', '@codemirror/language', '@lezer/highlight'] }, build: { rollupOptions: { output: { chunkFileNames: (c) => `assets/chunks/${clean(c.name)}.[hash].js` } } } },
   // 上一页、下一页只在同一个产品里跳转，浏览器标签带上产品名。
   transformPageData(page) {
+    if (/^notes\/(?!index)/.test(page.relativePath)) page.titleTemplate = '笔记 - a1meon 文档';
     const g = sidebar.find((x) => page.relativePath.startsWith(x.items[0].link.slice(1)));
     if (!g) return;
     if (page.relativePath.endsWith('index.md')) page.frontmatter.prev = false;
@@ -56,7 +59,8 @@ export default defineConfig({
       { text: 'SparkProgram', link: '/sparkprogram/', activeMatch: '^/sparkprogram/' },
       { text: '轻图', link: '/qingtu/', activeMatch: '^/qingtu/' },
       { text: 'Voluma', link: '/voluma/', activeMatch: '^/voluma/' },
-      { text: '主页', link: 'https://a1meon.github.io/', target: '_self' },
+      { text: '笔记', link: '/notes/', activeMatch: '^/notes/' },
+      { text: '主页', link: 'https://a1meon.github.io/', target: '_self', noIcon: true },
     ],
     sidebar: Object.fromEntries(sidebar.map((g) => [g.items[0].link, [g]])),
     socialLinks: [{ icon: 'github', link: 'https://github.com/a1meon' }],

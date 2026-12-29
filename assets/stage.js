@@ -16,7 +16,7 @@ precision highp float; precision highp sampler2DArray;
 in vec2 q; out vec4 color;
 uniform sampler2D turns, word; uniform sampler2DArray shots, prints;
 uniform int col; uniform float edges[7]; uniform vec4 rect;
-const vec3 PAPER=vec3(1.), INK=vec3(.047,.051,.063), ACCENT=vec3(1.,.302,.18);
+const vec3 PAPER=vec3(1.), INK=vec3(.047,.051,.063), ACCENT=vec3(.102,.235,1.);
 float node(int r){ return texelFetch(turns,ivec2(col,clamp(r,0,${ROWS - 1})),0).r; }
 vec2 turn(float v){
   float y=(1.-v)*float(${ROWS})-.5, i=floor(y), f=y-i; int r=int(i);
@@ -40,7 +40,7 @@ void main(){
   if(k<${SHOT}||k>=${SIGN}){
     float w=edges[col+1]-edges[col];
     a*=textureGrad(word,vec2(edges[col]+s*w,q.y),vec2(dx*w,0.),vec2(slope*w,dy)).a;
-    c=k<${SHOT}?(rear?ACCENT:PAPER):(rear?PAPER:INK);
+    c=rear?(k<${SHOT}?ACCENT:INK):PAPER;
   }else if(k<${PRINT}) c=textureGrad(shots,vec3((float(col)+s)/6.,q.y,float(k-${SHOT})),vec2(dx/6.,0.),vec2(slope/6.,dy)).rgb;
   else if(k==${PRINT}) c=textureGrad(prints,vec3((float(col%2)+s)/2.,q.y,float(col/2)),vec2(dx/2.,0.),vec2(slope/2.,dy)).rgb;
   else c=ACCENT;

@@ -1,6 +1,6 @@
 ---
 title: Voluma 更新日志
-outline: [2, 2]
+outline: false
 editLink: false
 ---
 
@@ -8,19 +8,15 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/voluma.json。 -->
 
-当前最新版本：**2.4.0**。内容来自 [GitHub 仓库](https://github.com/a1meon/Voluma)，新版本发布后会自动出现在这里。
+<LiveLog id="voluma" latest="2.4.0" :count="5" />
 
-2.0.1 之前的版本没有公开发布，仓库里没有记录。
-
-<LiveLog id="voluma" latest="2.4.0" />
-
-<section class="rel"><div class="rel-head">
+<details class="rel"><summary>
 
 ## 2.4.0 {#v2-4-0}
 
-<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.4.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p>macOS 首次发布</p><time>2026-12-25</time>
 
-</div><div class="rel-body">
+</summary><div class="rel-body">
 
 **下载 Voluma 2.4.0**
 
@@ -55,15 +51,17 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 首次使用请直接下载 **Voluma.exe**。程序未签名，Windows 可能提示未知发布者。
 - 使用 2.2.0 或 2.3.0 的用户可在设置中检查更新，程序会自动选择对应的差异补丁，无需手动下载补丁。
 
-</div></section>
+<p class="src"><a href="https://github.com/a1meon/Voluma/releases/tag/v2.4.0" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
-<section class="rel"><div class="rel-head">
+</div></details>
+
+<details class="rel"><summary>
 
 ## 2.3.0 {#v2-3-0}
 
-<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.3.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p>垃圾清理、内存优化</p><time>2026-12-25</time>
 
-</div><div class="rel-body">
+</summary><div class="rel-body">
 
 **新增**
 - 垃圾清理：扫描临时文件、更新安装包、崩溃转储、应用缓存和回收站，勾选并确认后删除
@@ -82,15 +80,17 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 仅在 Windows 11 上测试过，仅有中文界面
 - 程序未签名，Windows 可能提示“未知发布者”
 
-</div></section>
+<p class="src"><a href="https://github.com/a1meon/Voluma/releases/tag/v2.3.0" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
-<section class="rel"><div class="rel-head">
+</div></details>
+
+<details class="rel"><summary>
 
 ## 2.2.0 {#v2-2-0}
 
-<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.2.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p>增量更新</p><time>2026-12-25</time>
 
-</div><div class="rel-body">
+</summary><div class="rel-body">
 
 **新增**
 - 增量更新：从 2.2.0 起，应用内更新只下载与当前版本的差异部分
@@ -107,15 +107,17 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 仅在 Windows 11 上测试过，仅有中文界面
 - 程序未签名，Windows 可能提示“未知发布者”
 
-</div></section>
+<p class="src"><a href="https://github.com/a1meon/Voluma/releases/tag/v2.2.0" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
-<section class="rel"><div class="rel-head">
+</div></details>
+
+<details class="rel"><summary>
 
 ## 2.1.0 {#v2-1-0}
 
-<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.1.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p>在线更新</p><time>2026-12-25</time>
 
-</div><div class="rel-body">
+</summary><div class="rel-body">
 
 **新增**
 - 在线更新：在“设置 → 更新”中检查并安装新版本，也可每天自动检查；安装前需手动确认
@@ -131,17 +133,17 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 仅在 Windows 11 上测试过，仅有中文界面
 - 程序未签名，Windows 可能提示“未知发布者”
 
-</div></section>
+<p class="src"><a href="https://github.com/a1meon/Voluma/releases/tag/v2.1.0" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
-<section class="rel"><div class="rel-head">
+</div></details>
+
+<details class="rel"><summary>
 
 ## 2.0.1 {#v2-0-1}
 
-<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/commit/bcd40d9" target="_blank" rel="noreferrer">原始记录</a></p>
+<p>首个公开版本</p><time>2026-12-25</time>
 
-</div><div class="rel-body">
-
-**首个公开版本**
+</summary><div class="rel-body">
 
 - 空间分析：矩形树图加可排序表格，按应用、系统、游戏、开发与 AI、用户文件归类。
 - 极速索引：直接读取 NTFS 主文件表，支持全盘文件名搜索。
@@ -149,4 +151,8 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 写入防护：重定向开发工具缓存，应用向系统盘新增内容时提醒。
 - 支持强制退出占用目录的应用，关闭窗口后常驻托盘。
 
-</div></section>
+<p class="src"><a href="https://github.com/a1meon/Voluma/commit/bcd40d9" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<p class="sync">2.0.1 之前的版本没有公开发布，仓库里没有记录。</p>

@@ -13,6 +13,7 @@ const out = (cmd, ...args) => execFileSync(cmd, args, { cwd, encoding: 'utf8' })
 if (!process.env.GITHUB_TOKEN) try { process.env.GITHUB_TOKEN = out('gh', 'auth', 'token'); } catch {}
 if (!has('--no-push')) run('git', 'pull', '--ff-only', '-q');
 run('node', 'scripts/pull.mjs');
+run('node', 'lib/home.mjs');
 // 源文件没变就不重新构建，避免产生没有意义的提交。
 const hash = createHash('sha256');
 for (const f of out('git', 'ls-files', '-co', '--exclude-standard', '.').split('\n').sort()) if (existsSync(cwd + f)) hash.update(f).update(readFileSync(cwd + f));
@@ -23,9 +24,9 @@ if (!existsSync(mark) || readFileSync(mark, 'utf8') !== now) {
   writeFileSync(mark, now);
 }
 if (!has('--no-push')) {
-  run('git', 'add', '-A', '--', '.', '../docs');
-  if (out('git', 'status', '--porcelain', '--', '.', '../docs')) {
-    run('git', 'commit', '-q', '-m', '同步使用教程与更新日志', '--', '.', '../docs');
+  run('git', 'add', '-A', '--', '.', '../docs', '../index.html');
+  if (out('git', 'status', '--porcelain', '--', '.', '../docs', '../index.html')) {
+    run('git', 'commit', '-q', '-m', '同步使用教程与更新日志', '--', '.', '../docs', '../index.html');
   }
   // 上次推送失败时，这次会补推。
   if (out('git', 'rev-list', '--count', '@{u}..HEAD') !== '0') {

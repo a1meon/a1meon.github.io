@@ -1,11 +1,11 @@
 // 主页的舞台：把 DOM 里的占位元素交给六条缎带，再按滚动位置切换背景色和文字。
-import { letters } from './ribbon.js?v=5';
-import { stage } from './stage.js?v=5';
+import { letters } from './ribbon.js?v=6';
+import { stage } from './stage.js?v=6';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const rgb = { night: [12, 13, 16], paper: [255, 255, 255], accent: [255, 77, 46] };
+const rgb = { night: [12, 13, 16], paper: [255, 255, 255], accent: [26, 60, 255] };
 
 async function start() {
   await document.fonts.load('850 120px Archivo');

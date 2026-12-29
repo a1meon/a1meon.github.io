@@ -1,10 +1,8 @@
-// 图形作品、笔记弹窗和复制邮箱。
+// 图形作品和复制邮箱。
 import { draw } from './prints.js';
-import { notes } from './catalog.js?v=4';
 
 const $ = (s) => document.querySelector(s);
-const reader = $('#reader'), exhibit = $('#exhibit');
-const article = reader.querySelector('article');
+const exhibit = $('#exhibit');
 const gallery = [...document.querySelectorAll('.print')];
 const artwork = $('#exhibit canvas');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,22 +25,6 @@ copy.onclick = async () => {
   }
   copyTimeout = setTimeout(() => (copy.textContent = '复制邮箱'), 2400);
 };
-
-function element(tag, text) {
-  const item = document.createElement(tag);
-  item.textContent = text;
-  return item;
-}
-
-function read(id) {
-  const { title, lead, body } = notes[id];
-  const heading = element('h2', title), intro = element('p', lead);
-  heading.id = 'read-title';
-  intro.className = 'lead';
-  article.replaceChildren(heading, intro, ...body.flatMap(([t, p]) => [element('h3', t), element('p', p)]));
-  if (!reader.open) reader.showModal();
-  reader.scrollTop = 0;
-}
 
 function point(e) {
   if (exhibit.open && !playing && !e.buttons) return;
@@ -67,7 +49,7 @@ function reset(i) {
   lastFrame = 0;
 }
 function animate(t) {
-  if ((!exhibit.open && (hovered < 0 || reduced.matches)) || document.hidden || reader.open) {
+  if ((!exhibit.open && (hovered < 0 || reduced.matches)) || document.hidden) {
     lastFrame = 0;
     return;
   }
@@ -151,49 +133,24 @@ function openPrint(i) {
   start();
 }
 
-const noteIds = Object.keys(notes);
+// 笔记搬到了文档站，旧链接转过去。
+const moved = { ribbon: 'ribbon', pixel: 'pixel', cut: 'knock' };
 const baseTitle = document.title;
 function route() {
   const id = location.hash.slice(1);
+  if (Object.hasOwn(moved, id)) return location.replace(`/docs/notes/${moved[id]}.html`);
   const i = gallery.findIndex((item) => item.dataset.id === id);
-  const reading = noteIds.includes(id);
-  if (!reading && reader.open) reader.close();
   if (i === -1 && exhibit.open) exhibit.close();
-  if (reading) read(id);
   if (i !== -1) openPrint(i);
-  document.title = reading
-    ? $('#read-title').textContent + ' - a1meon'
-    : i !== -1
-      ? $('#display-title').textContent + ' - a1meon'
-      : baseTitle;
+  document.title = i !== -1 ? $('#display-title').textContent + ' - a1meon' : baseTitle;
 }
-for (const dialog of [reader, exhibit]) {
-  dialog.querySelector('.close').onclick = () => dialog.close();
-  dialog.addEventListener('click', (e) => {
-    if (e.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (
-      e.clientX < rect.left ||
-      e.clientX > rect.right ||
-      e.clientY < rect.top ||
-      e.clientY > rect.bottom
-    )
-      dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    const id = location.hash.slice(1);
-    const isCurrent =
-      dialog === reader
-        ? noteIds.includes(id)
-        : gallery.some((item) => item.dataset.id === id);
-    if (isCurrent) {
-      const back = noteIds.includes(id) ? '#notes' : '#lab';
-      history.replaceState(null, '', back);
-      if (scrollY < innerHeight * 0.3) $(back).scrollIntoView({ behavior: 'instant' });
-      document.title = baseTitle;
-    }
-  });
-}
+exhibit.querySelector('.close').onclick = () => exhibit.close();
+exhibit.addEventListener('close', () => {
+  if (!gallery.some((item) => item.dataset.id === location.hash.slice(1))) return;
+  history.replaceState(null, '', '#lab');
+  if (scrollY < innerHeight * 0.3) $('#lab').scrollIntoView({ behavior: 'instant' });
+  document.title = baseTitle;
+});
 addEventListener('hashchange', route);
 route();
 

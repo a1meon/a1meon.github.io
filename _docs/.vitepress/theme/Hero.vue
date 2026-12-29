@@ -14,7 +14,8 @@ const p = computed(() => data.find((x) => page.value.relativePath === `${x.id}/i
       <p class="name">{{ p.name }}</p>
       <p>{{ p.text }}</p>
       <nav>
-        <a :href="withBase(`/${p.id}/guide.html`)">使用指南</a>
+        <a :href="withBase(`/${p.id}/guide.html`)">{{ p.id === 'seedance' ? '使用方法' : '使用指南' }}</a>
+        <a v-if="p.id === 'seedance'" :href="withBase('/seedance/prompt.html')">提示词指南</a>
         <a :href="withBase(`/${p.id}/changelog.html`)">更新日志 {{ p.latest }}</a>
         <a :href="`https://github.com/${p.repo}`" target="_blank" rel="noreferrer">GitHub</a>
       </nav>

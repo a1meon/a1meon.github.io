@@ -50,7 +50,7 @@
    "v": "0.14.0",
    "date": "2026-12-29",
    "title": "支持逐帧精调切点、整片与单镜意见回传、原生全屏和选片夹动效",
-   "notes": "**后续改进：Update README.md**",
+   "notes": "",
    "url": "https://github.com/a1meon/sparkprogram-mcp/commit/264ea4044c480fa202b836968417b6ec9b4fa964"
   },
   {

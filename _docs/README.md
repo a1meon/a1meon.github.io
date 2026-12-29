@@ -4,15 +4,17 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 教程 | `<产品>/index.md`、`<产品>/guide.md` |
+| 教程 | `<产品>/index.md`、`<产品>/guide.md`、`seedance/prompt.md` |
+| 笔记 | `notes/*.md`，开头写分类、日期和简介 |
 | 更新日志 | 自动取自各仓库，见 `lib/sources.mjs` |
 | 早期版本 | `history/<产品>.json` |
 | 图片 | `public/img` |
-| 首页文字和配图 | `index.md`，图片在仓库的 `assets/work`，和主页共用 |
+| 主页和各产品的介绍文字 | `home.md`，由 `lib/home.mjs` 写进仓库的 `index.html` |
+| 首页配图 | 仓库的 `assets/work`，和主页共用 |
 | 颜色、字体和版式 | `.vitepress/theme/style.css` 开头 |
 | 扭转效果 | 仓库的 `assets/ribbon.js`，和主页共用 |
 
-改文字和图片最快的办法：双击 `编辑网站.command`（或运行 `npm run edit`），在页面上点哪段改哪段，改完点「发布」。编辑器只在本机运行，别人打不开。
+改文字和图片最快的办法：双击 `编辑网站.command`（或运行 `npm run edit`），左边选文章，中间写 Markdown，右边看效果，改完点「发布」。编辑器只在本机运行，别人打不开。
 
 ```bash
 npm ci

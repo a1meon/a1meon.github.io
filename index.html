@@ -10,7 +10,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://a1meon.github.io/" />
     <meta property="og:description" content="Seedance 导演 Skill、SparkProgram MCP、轻图和 Voluma。" />
-    <meta property="og:image" content="https://a1meon.github.io/assets/cover.jpg?v=5" />
+    <meta property="og:image" content="https://a1meon.github.io/assets/cover.jpg?v=6" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="840" />
     <meta property="og:image:alt" content="a1meon 扭转字标" />
@@ -18,9 +18,9 @@
     <meta name="theme-color" content="#0c0d10" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" as="font" href="assets/fonts/archivo.woff2" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/ribbon.js?v=5" />
-    <link rel="modulepreload" href="assets/stage.js?v=5" />
-    <link rel="stylesheet" href="assets/site.css?v=5" />
+    <link rel="modulepreload" href="assets/ribbon.js?v=6" />
+    <link rel="modulepreload" href="assets/stage.js?v=6" />
+    <link rel="stylesheet" href="assets/site.css?v=6" />
   </head>
   <body id="top">
     <canvas id="stage" aria-hidden="true"></canvas>
@@ -50,7 +50,7 @@
       <section id="hero">
         <h1>A1MEON</h1>
         <div class="intro">
-          <p>桌面软件与 AI 视频工具</p>
+          <p data-md="首屏">桌面软件与 AI 视频工具</p>
           <a href="#work">查看软件<svg class="icon down"><use href="#arrow" /></svg></a>
         </div>
       </section>
@@ -61,10 +61,10 @@
           <article id="seedance" data-image="assets/work/seedance.webp">
             <img src="assets/work/seedance.webp" alt="胶片摄影机和写着 Seedance 导演 Skill 的场记板" loading="lazy" width="1600" height="1000" />
             <h2>Seedance<br />导演 Skill</h2>
-            <p>把剧本或一句想法写成 Seedance 视频提示词，包括分镜、站位、表演、台词和打斗动作。可以按段落编号续写，也可以只改其中一个镜头。</p>
+            <p data-md="Seedance 导演 Skill">把剧本、分镜或一句想法，写成可以直接提交的 Seedance 视频提示词。能接着上一段往下写，也能只改其中一个镜头。</p>
             <p class="meta">Claude Skill</p>
             <div class="links">
-              <a href="/docs/seedance/guide.html">使用指南</a>
+              <a href="/docs/seedance/guide.html">使用方法</a>
               <a href="/docs/seedance/changelog.html">更新日志</a>
               <a href="https://github.com/a1meon/seedance25-director">GitHub</a>
             </div>
@@ -72,7 +72,7 @@
           <article id="sparkprogram" data-image="assets/work/sparkprogram.webp">
             <img src="assets/work/sparkprogram.webp" alt="在对话里播放和选片" loading="lazy" width="1600" height="1000" />
             <h2>SparkProgram MCP</h2>
-            <p>让 Codex 和 Claude 直接操作 SparkAI：上传参考素材、生成视频、逐镜选片，并在播放器里写修改意见。非官方项目。</p>
+            <p data-md="SparkProgram MCP">在 Codex 和 Claude 的对话里上传素材、生成视频、逐镜选片、提修改意见。非官方项目。</p>
             <p class="meta">Windows、macOS</p>
             <div class="links">
               <a href="/docs/sparkprogram/guide.html">使用指南</a>
@@ -83,7 +83,7 @@
           <article id="qingtu" data-image="assets/work/qingtu.webp">
             <img src="assets/work/qingtu.webp" alt="轻图的压缩前后对比" loading="lazy" width="1600" height="1000" />
             <h2>轻图</h2>
-            <p>压缩、拼接、裁剪图片和调色。可以限定导出文件的大小，并对比压缩前后的细节。图片在本机处理，不上传。</p>
+            <p data-md="轻图">压缩、拼接、裁剪图片和调色，可以限定导出文件的大小。图片只在本机处理，不上传。</p>
             <p class="meta">Windows、macOS</p>
             <div class="links">
               <a href="https://github.com/a1meon/qingtu/releases/latest">下载</a>
@@ -95,7 +95,7 @@
           <article id="voluma" data-image="assets/work/voluma.webp">
             <img src="assets/work/voluma.webp" alt="Voluma 的空间分析" loading="lazy" width="1600" height="1000" />
             <h2>Voluma</h2>
-            <p>查看磁盘空间和内存被什么占用，找出可以清理的缓存。Windows 版还能把应用缓存迁移到其他磁盘。</p>
+            <p data-md="Voluma">看清电脑里有哪些文件，哪些能删、哪些不能删，快速清掉用不到的。</p>
             <p class="meta">Windows、macOS</p>
             <div class="links">
               <a href="https://github.com/a1meon/Voluma/releases/latest">下载</a>
@@ -109,7 +109,7 @@
 
       <section id="lab" aria-labelledby="lab-title">
         <h2 id="lab-title">图形</h2>
-        <p class="sub">在浏览器里实时绘制，打开后可以拖动，也可以导出 PNG。</p>
+        <p class="sub" data-md="图形">在浏览器里实时绘制，打开后可以拖动，也可以导出 PNG。</p>
         <div class="prints">
           <button class="print" data-id="afterimage"><canvas aria-hidden="true"></canvas><b>余像</b></button>
           <button class="print" data-id="moire"><canvas aria-hidden="true"></canvas><b>干涉</b></button>
@@ -123,9 +123,14 @@
           <div class="knot" aria-hidden="true"></div>
         </div>
         <div class="stories">
-          <a href="#ribbon"><b>首页的六条带子</b><span>WebGL</span></a>
-          <a href="#pixel"><b>拼图右侧多出的一条透明边</b><span>轻图</span></a>
-          <a href="#cut"><b>「听见敲门声，切近景」怎么写清楚</b><span>分镜</span></a>
+          <!-- notes -->
+          <a href="/docs/notes/give-a-task.html"><b>别让演员演情绪，给他一件事做</b><span>导演</span></a>
+          <a href="/docs/notes/axis.html"><b>换到反打，左右为什么会反</b><span>分镜</span></a>
+          <a href="/docs/notes/thirty-seconds.html"><b>30 秒到底装得下多少戏</b><span>提示词</span></a>
+          <a href="/docs/notes/safe-delete.html"><b>会删文件的软件，先想清楚怎么不删错</b><span>软件开发</span></a>
+          <a href="/docs/notes/three-questions.html"><b>拿到一场戏，先回答三个问题</b><span>导演</span></a>
+          <!-- /notes -->
+          <a href="/docs/notes/" class="all">全部笔记</a>
         </div>
       </section>
     </main>
@@ -133,10 +138,8 @@
     <footer id="about">
       <div class="top">
         <h2>关于</h2>
-        <div class="bio">
-        <p>a1meon 开发桌面软件和 AI 视频工具。</p>
-        <p>安装方法、使用指南和历次更新都在<a href="/docs/">文档</a>里。遇到问题，可以在对应的 GitHub 仓库提 Issue，或发邮件。</p>
-        </div>
+        <div class="bio" data-md="关于"><p>a1meon 开发桌面软件和 AI 视频工具。</p>
+<p>安装方法、使用指南和历次更新都在<a href="/docs/">文档</a>里。遇到问题，可以在对应的 GitHub 仓库提 Issue，或发邮件。</p></div>
       </div>
       <div class="sign" aria-hidden="true"></div>
       <div class="contact">
@@ -147,10 +150,6 @@
       </div>
     </footer>
 
-    <dialog id="reader" aria-labelledby="read-title">
-      <button class="close" aria-label="关闭"><svg class="icon"><use href="#close" /></svg></button>
-      <article></article>
-    </dialog>
     <dialog id="exhibit" aria-labelledby="display-title">
       <canvas></canvas>
       <div class="exhibit-menu">
@@ -163,7 +162,7 @@
         <button id="export" title="长边 3000 像素">导出 PNG</button>
       </div>
     </dialog>
-    <script type="module" src="assets/home.js?v=5"></script>
-    <script type="module" src="assets/folio.js?v=5"></script>
+    <script type="module" src="assets/home.js?v=6"></script>
+    <script type="module" src="assets/folio.js?v=6"></script>
   </body>
 </html>
