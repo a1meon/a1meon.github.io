@@ -8,6 +8,7 @@
     "build": "vitepress build",
     "feishu": "node scripts/feishu.mjs",
     "sync": "node scripts/sync.mjs",
+    "edit": "node scripts/edit.mjs --open",
     "auto": "node scripts/auto.mjs"
   },
   "devDependencies": {

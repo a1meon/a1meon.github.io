@@ -51,7 +51,6 @@ export default defineConfig({
   },
   themeConfig: {
     siteTitle: 'A1MEON 文档',
-    edit: 'https://github.com/a1meon/a1meon.github.io/edit/main/_docs/',
     nav: [
       { text: 'Seedance', link: '/seedance/', activeMatch: '^/seedance/' },
       { text: 'SparkProgram', link: '/sparkprogram/', activeMatch: '^/sparkprogram/' },

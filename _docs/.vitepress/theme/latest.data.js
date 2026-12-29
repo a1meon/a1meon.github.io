@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { PRODUCTS } from '../../lib/sources.mjs';
 
 // 产品说明只写在首页 index.md 里，这里读出来给各产品的开头用。
-const intro = (id) => readFileSync(new URL('../../index.md', import.meta.url), 'utf8').match(new RegExp(`- id: ${id}\\n(?:    (?!text).*\\n)*    text: (.*)`))[1];
+const plain = (s) => (s.startsWith('"') ? JSON.parse(s) : s);
+const intro = (id) => plain(readFileSync(new URL('../../index.md', import.meta.url), 'utf8').match(new RegExp(`- id: ${id}\\n(?:    (?!text).*\\n)*    text: (.*)`))[1]);
 const ids = ['seedance', 'sparkprogram', 'qingtu', 'voluma'];
 export default {
   watch: ['../../data/*.json', '../../index.md'],

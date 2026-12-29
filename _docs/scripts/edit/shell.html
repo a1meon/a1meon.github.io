@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>编辑网站</title><link rel="icon" href="/assets/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template:56px 1fr/200px 1fr;font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#0c0d10;background:#fff}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #e4e7eb}header b{font-size:16px}#msg{flex:1;color:#5c626b;padding-left:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{font:inherit;border:1px solid #cfd4da;background:#fff;color:inherit;border-radius:8px;padding:6px 14px;cursor:pointer;white-space:nowrap}button:hover{border-color:#0c0d10}button:disabled{opacity:.4;cursor:default;border-color:#cfd4da}
+.go{background:#ff4d2e;border-color:#ff4d2e;font-weight:600}.go:hover{border-color:#0c0d10}
+nav{overflow:auto;padding:12px 10px 24px;border-right:1px solid #e4e7eb}nav small{display:block;padding:14px 8px 4px;color:#5c626b;font-size:13px}nav button{display:block;width:100%;text-align:left;border:0;padding:5px 8px;border-radius:6px}nav button:hover{background:#f3f5f7}nav .on{background:#f3f5f7;font-weight:600;color:#c9300f}nav p{margin:18px 8px 0;font-size:13px;color:#5c626b}
+iframe{width:100%;height:100%;border:0}
+dialog{width:min(980px,94vw);height:88vh;border:0;border-radius:12px;padding:20px;box-shadow:0 20px 60px #0004}dialog[open]{display:flex;flex-direction:column;gap:12px}dialog::backdrop{background:#0c0d1080}dialog textarea{flex:1;resize:none;font:15px/1.75 ui-monospace,Menlo,"PingFang SC",monospace;border:1px solid #cfd4da;border-radius:8px;padding:14px}dialog div{display:flex;gap:10px;align-items:center}dialog div span{flex:1;color:#5c626b}
+:focus-visible{outline:3px solid #ff4d2e;outline-offset:1px}
+@media(max-width:820px){body{grid-template:auto auto 1fr/1fr}header{flex-wrap:wrap;padding:10px 12px}header b{display:none}#msg{order:9;flex-basis:100%;padding:0}nav{display:flex;gap:4px;padding:6px 10px;border-right:0;border-bottom:1px solid #e4e7eb}nav small,nav p{display:none}nav button{width:auto;flex:none}}
+</style></head><body>
+<header><b>编辑网站</b><span id="msg" role="status">点页面上的文字或图片就能改</span><button id="full" hidden>编辑全文</button><button id="undo" disabled>撤销</button><button id="go" class="go" disabled>发布</button></header>
+<nav id="nav"></nav><iframe id="view" title="页面"></iframe>
+<dialog id="dlg"><textarea id="src" spellcheck="false" aria-label="全文"></textarea><div><span>## 是标题，- 是列表，**加粗**，[文字](地址) 是链接</span><button id="no">取消</button><button id="yes" class="go">保存</button></div></dialog>
+<script>
+/*DATA*/
+const $=(i)=>document.getElementById(i),view=$('view');let page=PAGES[0],scroll=0,source;
+const call=async(a,q={})=>{try{const r=await(await fetch('/api/'+a,{method:'POST',headers:{'content-type':'application/json','x-edit':TOKEN},body:JSON.stringify(q)})).json();state(r);return r}catch{const m={ok:false,message:'编辑器已关闭，请重新打开'};$('msg').textContent=m.message;return m}};
+const state=(r)=>{$('undo').disabled=!r.undo;$('go').disabled=!r.pending;$('go').textContent=r.pending?'发布':'没有改动';if(r.message)$('msg').textContent=r.message};
+const load=(p,keep)=>{scroll=keep?view.contentWindow.scrollY:0;page=p;view.onload=()=>view.contentWindow.scrollTo({top:scroll,behavior:'instant'});if(keep)view.contentWindow.location.reload();else view.src=p.url;$('full').hidden=!p.file;[...document.querySelectorAll('nav button')].forEach((b,i)=>b.classList.toggle('on',PAGES[i]===p))};
+let g;for(const p of PAGES){if(p.group!==g){g=p.group;$('nav').append(Object.assign(document.createElement('small'),{textContent:g}))}const b=Object.assign(document.createElement('button'),{textContent:p.text});b.onclick=()=>load(p);$('nav').append(b)}
+$('nav').append(Object.assign(document.createElement('p'),{textContent:'更新日志来自各产品的 GitHub 仓库，在那边改，这里会自动同步。'}));
+window.saved=(r,text)=>{state(r);$('msg').textContent=r.message||text;load(page,true)};
+window.say=(t)=>{$('msg').textContent=t};
+$('undo').onclick=async()=>{const r=await call('undo');if(r.ok)$('msg').textContent='已撤销上一步';load(page,true)};
+$('go').onclick=async()=>{if(!confirm('把现在的改动发布到网页和飞书？'))return;$('go').disabled=true;$('go').textContent='发布中';$('msg').textContent='正在发布，大约一分钟';await call('publish')};
+$('full').onclick=async()=>{const r=await call('source',{file:page.file});if(!r.ok)return;source=r;$('src').value=r.text;$('dlg').showModal();$('src').scrollTop=0;$('src').setSelectionRange(0,0)};
+$('no').onclick=()=>$('dlg').close();
+$('yes').onclick=async()=>{const r=await call('full',{file:page.file,v:source.v,text:$('src').value});if(r.ok){$('dlg').close();saved(r,'已保存，还没发布')}else alert(r.message)};
+load(PAGES[0]);call('status');
+</script></body></html>
