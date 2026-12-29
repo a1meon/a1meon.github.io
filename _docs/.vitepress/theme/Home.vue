@@ -11,15 +11,11 @@ const go = (id, page = '') => withBase(`/${id}/${page}`);
 <template>
   <main class="home">
     <header class="home-head">
-      <p class="home-word" aria-hidden="true">DOCS</p>
       <h1>{{ f.heading }}</h1>
     </header>
     <section class="home-grid" aria-label="产品">
       <article v-for="p in f.products" :key="p.id">
-        <a class="home-art" :href="go(p.id, 'guide.html')" :style="{ background: p.color }" :aria-label="`${p.name}使用指南`">
-          <img v-if="p.image" :src="withBase(p.image)" alt="">
-          <span v-else>{{ p.prompt }}</span>
-        </a>
+        <a class="home-art" :href="go(p.id, 'guide.html')" :aria-label="`${p.name}使用指南`"><img :src="withBase(p.image)" alt=""></a>
         <h2>{{ p.name }}</h2>
         <p>{{ p.text }}</p>
         <nav :aria-label="p.name">

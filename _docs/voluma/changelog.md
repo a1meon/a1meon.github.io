@@ -30,7 +30,7 @@ editLink: false
 - 在“删除建议”列查看处理方式。旧缓存需经检查和确认才会移至废纸篓，程序不会自动清空废纸篓。
 - 在“内存管理”中查看应用排行和系统内存压力。可按需开启新应用、低空间和大量写入提醒。
 
-> [!IMPORTANT]
+> [!IMPORTANT] 注意
 > 这个版本的 Mac 应用仅使用本地签名，未通过 Apple 公证，首次打开时 macOS 可能会阻止运行。[Apple 关于安全打开 App 的说明](https://support.apple.com/zh-cn/102445)
 
 将 DMG 和校验文件放在同一文件夹，在该文件夹中运行 `shasum -a 256 -c Voluma.dmg.sha256` 检查文件完整性。校验通过时会显示 `Voluma.dmg: OK`。

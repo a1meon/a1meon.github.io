@@ -12,7 +12,7 @@ onMounted(async () => {
     if (list.length) {
       const { default: MarkdownIt } = await import('markdown-it');
       const md = new MarkdownIt({ html: false, linkify: true });
-      fresh.value = list.map((x) => ({ ...x, html: md.render(x.notes) }));
+      fresh.value = list.map((x) => ({ ...x, html: md.render(x.notes.replace(/^> \[!\w+\]$/gm, '> **注意**\n>')) }));
     }
     state.value = 'ok';
   } catch { state.value = 'fail'; }

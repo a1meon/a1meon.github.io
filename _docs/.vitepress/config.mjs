@@ -29,7 +29,6 @@ export default defineConfig({
     if (page.relativePath.endsWith('changelog.md')) page.frontmatter.next = false;
     else page.titleTemplate = `${g.text} - a1meon 文档`;
   },
-  markdown: { container: { importantLabel: '注意', warningLabel: '注意', cautionLabel: '小心', noteLabel: '说明', tipLabel: '提示' } },
   themeConfig: {
     siteTitle: 'A1MEON 文档',
     edit: 'https://github.com/a1meon/a1meon.github.io/edit/main/_docs/',
@@ -40,7 +39,7 @@ export default defineConfig({
       { text: 'Voluma', link: '/voluma/', activeMatch: '^/voluma/' },
       { text: '主页', link: 'https://a1meon.github.io/', target: '_self' },
     ],
-    sidebar,
+    sidebar: Object.fromEntries(sidebar.map((g) => [g.items[0].link, [g]])),
     socialLinks: [{ icon: 'github', link: 'https://github.com/a1meon' }],
     outline: { level: [2, 3], label: '本页内容' },
     docFooter: { prev: '上一页', next: '下一页' },
