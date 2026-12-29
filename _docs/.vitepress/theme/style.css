@@ -89,7 +89,7 @@
 .vp-doc h3 { font-size: 18px; font-weight: 700; letter-spacing: 0; }
 .vp-doc li + li { margin-top: 6px; }
 .vp-doc ol > li::marker { font-family: var(--display); font-weight: 800; }
-.vp-doc img { cursor: zoom-in; width: 100%; margin: 20px 0; border-radius: 6px; }
+.vp-doc img { cursor: zoom-in; width: 100%; height: auto; margin: 20px 0; border-radius: 6px; }
 .vp-doc img[src*="/img/"] { border: 1px solid var(--hair); }
 .vp-doc table { display: table; width: 100%; border-collapse: collapse; }
 .vp-doc tr, .vp-doc tr:nth-child(2n) { background: none; border: 0; border-bottom: 1px solid var(--hair); }

@@ -6,7 +6,7 @@ import { data } from './latest.data.js';
 const { page, theme } = useData();
 const product = computed(() => data.find((x) => page.value.relativePath.startsWith(`${x.id}/`)));
 const edit = computed(() => page.value.relativePath.endsWith('changelog.md') ? '' : theme.value.edit + page.value.relativePath);
-const banner = computed(() => page.value.relativePath === `${product.value?.id}/index.md` && `/assets/work/${product.value.id}.jpg`);
+const banner = computed(() => page.value.relativePath === `${product.value?.id}/index.md` && `/assets/work/${product.value.id}.webp`);
 </script>
 
 <template>

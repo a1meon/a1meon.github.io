@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
 
 const group = (id, text) => ({ text, items: [
@@ -10,6 +11,24 @@ const sidebar = [group('seedance', 'Seedance 导演 Skill'), group('sparkprogram
 // GitHub Pages 会忽略下划线开头的文件，所以产物名不能以下划线开头。
 const clean = (n) => (n || 'chunk').replace(/^[_\W]+/, 'c-');
 
+// 读出 JPEG 的宽高写进页面，图片滚到附近才下载，下载前先占好位置。
+const size = (src) => {
+  const b = readFileSync(new URL(`../public${src}`, import.meta.url));
+  for (let i = 2; i < b.length - 9; i += 2 + b.readUInt16BE(i + 2)) {
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+  }
+  return null;
+};
+const images = (md) => {
+  const draw = md.renderer.rules.image;
+  md.renderer.rules.image = (tokens, i, ...rest) => {
+    const src = tokens[i].attrGet('src'), at = /^\/img\/.*\.jpe?g$/.test(src) && size(src);
+    if (at) { tokens[i].attrSet('width', at[0]); tokens[i].attrSet('height', at[1]); }
+    return draw(tokens, i, ...rest);
+  };
+};
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'a1meon 文档',
@@ -20,6 +39,7 @@ export default defineConfig({
   lastUpdated: false,
   srcExclude: ['README.md'],
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/mark.svg' }]],
+  markdown: { image: { lazyLoading: true }, config: images },
   vite: { build: { rollupOptions: { output: { chunkFileNames: (c) => `assets/chunks/${clean(c.name)}.[hash].js` } } } },
   // 上一页、下一页只在同一个产品里跳转，浏览器标签带上产品名。
   transformPageData(page) {
