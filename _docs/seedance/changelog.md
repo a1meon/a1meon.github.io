@@ -14,9 +14,13 @@ v2.0 之前的版本没有留下公开记录。
 
 <LiveLog id="seedance" latest="6.0" />
 
+<section class="rel"><div class="rel-head">
+
 ## 6.0 {#v6-0}
 
-<p class="when">2026-12-29　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-29</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **分镜、表演、打戏升级；按需读取，读取量大幅下降**
 
@@ -30,9 +34,15 @@ v2.0 之前的版本没有留下公开记录。
 - previz.py：只拍物件的镜头不再误报；“没接住动作”是字面比对，改成提示确认。
 - 示例一补回漏掉的台词“钥匙还你。”。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 5.4 {#v5-4}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **同一场戏支持多张场景图**
 
@@ -41,9 +51,15 @@ v2.0 之前的版本没有留下公开记录。
 - 几张图互相对不上时：影响站位的固定物以主要方向那张为准，只影响背景的各用各的；光要是同一套。
 - previz.py：新增 images、img、in，逐镜输出该用哪张场景图，并核对素材行里的镜头号。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 5.3 {#v5-3}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **空间统一推算，动作跨镜衔接，角度和归属写清**
 
@@ -58,9 +74,15 @@ v2.0 之前的版本没有留下公开记录。
 - prompt_check.py：新增归属不清、只写“侧面”的提示。
 - 规则正文去掉项目案例和示例角色名（SKILL.md、previz.md、directing.md、concise-prompt.md、seedance25-core.md、known-issues.md）；示例按机位核对角度。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 5.2 {#v5-2}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **去掉“从观众视角看”，站位写法按情况选**
 
@@ -73,9 +95,15 @@ v2.0 之前的版本没有留下公开记录。
 - prompt_check.py：写了“从观众视角看”报必须改；【人物与站位】里代词加方位词报必须改，构图句里的代词报请确认。
 - 示例和特效示例按各自机位逐镜改写。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 5.1 {#v5-1}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **解决观众视角左右写反**
 
@@ -84,27 +112,57 @@ v2.0 之前的版本没有留下公开记录。
 - 改正示例六两处肩膀和画面位置矛盾、受击方向、受光方向的写法。
 - previz.py 核对脸的朝向，过肩 side 改为前景在画面的左 / 右；prompt_check.py 拦左右肩、受击方向相反、脸朝画外。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 5.0 {#v5-0}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **删除分镜草图功能（scripts/sketch.py、assets/sketch.html、previz.py 的 --sketch、相关说明）；写提示词前的内部预演检查保留**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.9 {#v4-9}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **参考长度调高，10 秒 800 字、15 秒 1200 字、30 秒 2000 字，快剪武戏仍可放宽到 1.3 倍；硬上限不变（文戏 2500，武戏 3500）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.8 {#v4-8}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **每段字数硬上限各加 500，文戏 2500 字，武戏 3500 字；参考长度不变**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.7 {#v4-7}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **分镜草图重画**
 
@@ -112,9 +170,15 @@ v2.0 之前的版本没有留下公开记录。
 - 新增 scripts/sketch.py、assets/sketch.html；草图输出 .png，没有 Chrome 时输出可用浏览器打开的 .html。
 - 人物外形可写 hair、sex、outfit、tall；坐着的人转头时身体不跟着转。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.6 {#v4-6}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **人物动作跨镜头承接**
 
@@ -123,9 +187,15 @@ v2.0 之前的版本没有留下公开记录。
 - previz.py 增加 act / act_to，检查动作有没有断、提示词有没有接住。
 - 分镜草图改为铅笔素描风格，人物的手按 act 画出来。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.5 {#v4-5}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **每一镜都从观众视角写构图，动笔前预演**
 
@@ -133,18 +203,30 @@ v2.0 之前的版本没有留下公开记录。
 - 新增 references/previz.md：看场景参考图定空间，按剧本排调度，逐镜对位。
 - 新增 scripts/previz.py：算出每镜画面位置，检查瞬移、朝向、道具、越轴，核对提示词，画分镜草图。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.4 {#v4-4}
 
-<p class="when">2026-12-24　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-24</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **背对镜头的人必须明写“背对镜头”，否则会拍成正脸**
 
 - 每一镜按机位判断谁露后背，过肩的前景人物、往画面深处走的人、镜头跟在身后的人、转过身的人都要写，每镜重写。
 - 背对时不写表情和眼神。示例同步补上，prompt_check.py 增加朝向检查。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.3 {#v4-3}
 
-<p class="when">2026-12-23　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-23</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **解决台词重复、音效和说明被念成台词**
 
@@ -152,24 +234,44 @@ v2.0 之前的版本没有留下公开记录。
 - 语气只在台词前写一个短语；撤回 v4.0 “拆开台词分别写语气”的默认做法，只在标点处、中间有动作时拆，最多一次。
 - 不再用 `<>` 写音效，花括号外不出现引号。prompt_check.py 增加对应检查。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.2 {#v4-2}
 
-<p class="when">2026-12-22　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-22</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **默认不写时间码，撤回 v4.0 的时间段分镜；只有用户给了时间段或要求按秒控制时才写**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.1 {#v4-1}
 
-<p class="when">2026-12-22　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-22</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **修改提示词时锁定没点名的镜头**
 
 - 旧规则要求每次修改都全文瘦身、重跑自检，会顺手改掉没问题的镜头；现在只改点名的句子，别处的问题只提醒。
 - 新增 scripts/prompt_diff.py：导出旧版原文、核对有没有越界改动。ledger.py save 加 --prompt。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 4.0 {#v4-0}
 
-<p class="when">2026-12-21　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-21</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **适配 Seedance 2.6（2026-12-16 发布）**
 
@@ -178,98 +280,228 @@ v2.0 之前的版本没有留下公开记录。
 - 多角色时提醒按出场顺序上传参考图；写清编辑、延长任务的触发词和锁定参数。
 - 新增 scripts/prompt_check.py（交付前机器检查）和 references/calibration.md（用小样测出 2.5 的老规则在 2.6 上还成不成立）。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 3.5 {#v3-5}
 
-<p class="when">2026-12-10　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-10</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **沾东西的写法改为“来源 + 覆盖程度 + 边界”，按剧情要的量写成真实痕迹（如吃过墨鱼面的嘴唇），不再默认写成一小块**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 3.4 {#v3-4}
 
-<p class="when">2026-12-10　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-10</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **范围词放大——“沾满、满脸、满嘴、浑身、一身”会让汁、血、泥等铺满并溢出，改写具体位置、大小和边界（performance.md 第 0 节第 8 条）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 3.3 {#v3-3}
 
-<p class="when">2026-12-10　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-10</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **镜头重新编号——拆分镜头、用户分镜里镜头号重复、合并 / 删除 / 插入镜头、拆段时，按顺序从镜头1连续重编，只改编号不动内容，代码块外给新旧对照（5.1）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 3.2 {#v3-2}
 
-<p class="when">2026-12-10　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-10</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **微表情漏点选上半张脸——遮掩靠嘴，泄漏在眼睛周围和视线（performance.md 第 4 节）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 3.1 {#v3-1}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **【人物与站位】加身份括注——具名角色第一次出现时在名字后写 ≤25 字的年龄段、身份、关系、此刻处境，帮助模型把握姿态、分寸和情绪起点；不写性格标签和情绪结论（4.1b）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 3.0 {#v3-0}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **汇总 v2.1–v2.9 的正式版——提示词精简与多轮修改协议、拆段装填规则与并行计时、摇头 / 打嗝修法、说话人音色参考、一镜到底连接词、灯光板块（场景图决定光）、字数硬上限（文戏 2000 / 武戏 3000）、拆段时补全未上传资产**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.9 {#v2-9}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **拆成多段时，把本段出场但用户没上传参考图的角色、主要场景、剧情道具补进【参考素材职责】，排在用户上传的素材后面，代码块外标“未上传，请补”；一段写完时不补（5.1、示例六）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.8 {#v2-8}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **武戏（含打斗镜头的段落）硬上限放宽到 3000 字，文戏仍为 2000 字；prompt_len.py 加 --wu**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.7 {#v2-7}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **每段提示词硬上限 2000 字（代码块内全部字符，不算空格换行），交付前用 scripts/prompt_len.py 计数，超了先删、再减镜头或拆段**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.6 {#v2-6}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **灯光板块（lighting.md）：场景图决定光，先把光做进场景图并在提示词外给“场景图光线建议”；场景图职责写“和光线”；文字写光源实体、光落在哪里、光的事件和会动的光，不写光比、术语、器材；剧集 / 电影语速改回 4 字/秒**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.5 {#v2-5}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **一镜到底的连接词写法；时长估算并行不重复计时（说话时的小动作、与动作同步的运镜、同时发生的取较长者），默认语速 5 字/秒（directing.md 第 4、6 节）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.4 {#v2-4}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **有人说话就在【参考素材职责】里给每个说话人写“@音频N为&lt;角色>的音色参考。”，按开口先后编号，提示词外列出本段需要上传的音频（5.1）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.3 {#v2-3}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **摇头变点头、打嗝不像的专项修法（known-issues.md 第 12、13 节）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.2 {#v2-2}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **拆段规则——先估算总时长，≤30 秒必须一段写完；超过才拆，取最少段数，前面各段装到 25–30 秒并切在自然断点上，回复里写明估算和切点理由（5.2、directing.md 第 6 节、examples.md 示例六）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.1 {#v2-1}
 
-<p class="when">2026-12-09　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-09</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **提示词精简与多轮修改协议（concise-prompt.md：各段字数预算、只写画面里有的、负面约束改正面精确描述、改动原地替换不追加）、本对话内修改自动沿用本 skill、按需从 GitHub 更新（第九节）**
 
+
+
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.0 {#v2-0}
 
-<p class="when">2026-12-04　<a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-04</time> <a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **文戏 / 武戏实战快剪（甩镜、动态模糊、紧景别、剧本动作细化）、表演放大效应降档（泪、红、抿嘴、皱眉、眼睛发光、红眼）、续写提示词独立成立、图片默认普通参考、特效设计（vfx-design.md）、专项翻车修法（known-issues.md）、开头固定“全程无BGM，无字幕。”、无【视觉风格】【声音】段**
+
+
+
+</div></section>

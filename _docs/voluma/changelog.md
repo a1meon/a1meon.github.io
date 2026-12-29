@@ -14,9 +14,13 @@ editLink: false
 
 <LiveLog id="voluma" latest="2.4.0" />
 
+<section class="rel"><div class="rel-head">
+
 ## 2.4.0 {#v2-4-0}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/Voluma/releases/tag/v2.4.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.4.0" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **下载 Voluma 2.4.0**
 
@@ -51,9 +55,15 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 首次使用请直接下载 **Voluma.exe**。程序未签名，Windows 可能提示未知发布者。
 - 使用 2.2.0 或 2.3.0 的用户可在设置中检查更新，程序会自动选择对应的差异补丁，无需手动下载补丁。
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.3.0 {#v2-3-0}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/Voluma/releases/tag/v2.3.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.3.0" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **新增**
 - 垃圾清理：扫描临时文件、更新安装包、崩溃转储、应用缓存和回收站，勾选并确认后删除
@@ -72,9 +82,15 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 仅在 Windows 11 上测试过，仅有中文界面
 - 程序未签名，Windows 可能提示“未知发布者”
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.2.0 {#v2-2-0}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/Voluma/releases/tag/v2.2.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.2.0" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **新增**
 - 增量更新：从 2.2.0 起，应用内更新只下载与当前版本的差异部分
@@ -91,9 +107,15 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 仅在 Windows 11 上测试过，仅有中文界面
 - 程序未签名，Windows 可能提示“未知发布者”
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.1.0 {#v2-1-0}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/Voluma/releases/tag/v2.1.0" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/releases/tag/v2.1.0" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **新增**
 - 在线更新：在“设置 → 更新”中检查并安装新版本，也可每天自动检查；安装前需手动确认
@@ -109,9 +131,15 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 仅在 Windows 11 上测试过，仅有中文界面
 - 程序未签名，Windows 可能提示“未知发布者”
 
+</div></section>
+
+<section class="rel"><div class="rel-head">
+
 ## 2.0.1 {#v2-0-1}
 
-<p class="when">2026-12-25　<a href="https://github.com/a1meon/Voluma/commit/bcd40d9" target="_blank" rel="noreferrer">原始记录</a></p>
+<p class="when"><time>2026-12-25</time> <a href="https://github.com/a1meon/Voluma/commit/bcd40d9" target="_blank" rel="noreferrer">原始记录</a></p>
+
+</div><div class="rel-body">
 
 **首个公开版本**
 
@@ -120,3 +148,5 @@ Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dc
 - 缓存迁移：把应用缓存移到其他磁盘，可一键迁移和还原。
 - 写入防护：重定向开发工具缓存，应用向系统盘新增内容时提醒。
 - 支持强制退出占用目录的应用，关闭窗口后常驻托盘。
+
+</div></section>

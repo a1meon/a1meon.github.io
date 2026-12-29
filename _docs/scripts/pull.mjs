@@ -26,7 +26,7 @@ for (const { id, p, history, latest, all, added } of results) {
   const title = /[a-z]$/i.test(p.name) ? `${p.name} 更新日志` : `${p.name}更新日志`;
   const body = all.map((x) => {
     const label = x.label ? `（${x.label}）` : '';
-    return `## ${x.v}${label} {#v${x.v.replace(/\./g, '-')}${x.label ? '-old' : ''}}\n\n<p class="when">${x.date}　<a href="${x.url}" target="_blank" rel="noreferrer">原始记录</a></p>\n\n${x.title ? `**${plain(x.title.replace(/。$/, ''))}**\n\n` : ''}${plain(x.notes)}`.trim();
+    return `<section class="rel"><div class="rel-head">\n\n## ${x.v}${label} {#v${x.v.replace(/\./g, '-')}${x.label ? '-old' : ''}}\n\n<p class="when"><time>${x.date}</time> <a href="${x.url}" target="_blank" rel="noreferrer">原始记录</a></p>\n\n</div><div class="rel-body">\n\n${x.title ? `**${plain(x.title.replace(/。$/, ''))}**\n\n` : ''}${plain(x.notes).trim()}\n\n</div></section>`;
   }).join('\n\n');
   await mkdir(new URL(`${id}/`, root), { recursive: true });
   await writeFile(new URL(`${id}/changelog.md`, root),

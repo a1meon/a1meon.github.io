@@ -21,10 +21,23 @@ export default defineConfig({
   srcExclude: ['README.md'],
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/mark.svg' }]],
   vite: { build: { rollupOptions: { output: { chunkFileNames: (c) => `assets/chunks/${clean(c.name)}.[hash].js` } } } },
+  // 上一页、下一页只在同一个产品里跳转，浏览器标签带上产品名。
+  transformPageData(page) {
+    const g = sidebar.find((x) => page.relativePath.startsWith(x.items[0].link.slice(1)));
+    if (!g) return;
+    if (page.relativePath.endsWith('index.md')) page.frontmatter.prev = false;
+    if (page.relativePath.endsWith('changelog.md')) page.frontmatter.next = false;
+    else page.titleTemplate = `${g.text} - a1meon 文档`;
+  },
+  markdown: { container: { importantLabel: '注意', warningLabel: '注意', cautionLabel: '小心', noteLabel: '说明', tipLabel: '提示' } },
   themeConfig: {
+    siteTitle: 'A1MEON 文档',
+    edit: 'https://github.com/a1meon/a1meon.github.io/edit/main/_docs/',
     nav: [
-      { text: '教程', activeMatch: '^/(?!.*changelog)[a-z]+/', items: sidebar.map((g) => ({ text: g.text, link: g.items[1].link })) },
-      { text: '更新日志', activeMatch: 'changelog', items: sidebar.map((g) => ({ text: g.text, link: g.items[2].link })) },
+      { text: 'Seedance', link: '/seedance/', activeMatch: '^/seedance/' },
+      { text: 'SparkProgram', link: '/sparkprogram/', activeMatch: '^/sparkprogram/' },
+      { text: '轻图', link: '/qingtu/', activeMatch: '^/qingtu/' },
+      { text: 'Voluma', link: '/voluma/', activeMatch: '^/voluma/' },
       { text: '主页', link: 'https://a1meon.github.io/', target: '_self' },
     ],
     sidebar,
