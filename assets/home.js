@@ -1,11 +1,11 @@
 // 主页的舞台：把 DOM 里的占位元素交给六条缎带，再按滚动位置切换背景色和文字。
-import { letters } from './ribbon.js?v=4';
-import { stage } from './stage.js?v=4';
+import { letters } from './ribbon.js?v=5';
+import { stage } from './stage.js?v=5';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const rgb = { night: [7, 7, 7], paper: [247, 247, 244], lime: [165, 255, 73] };
+const rgb = { night: [12, 13, 16], paper: [255, 255, 255], accent: [255, 77, 46] };
 
 async function start() {
   await document.fonts.load('850 120px Archivo');
@@ -36,7 +36,7 @@ async function start() {
     { turn: 6, bg: 'night', rects: () => prints.flatMap((p) => { const r = p.getBoundingClientRect(); return cut([r.left, r.top, r.width, r.height], [0, 0.5, 1]); }) },
     { turn: (c, v) => (v > 0.24 + 0.1 * c ? 7 : 6), bg: 'paper', rects: () => cut(box('.knot'), six).map(([x, y, w, h]) => [x + w * 0.06, y, w * 0.88, h]) },
     { turn: 7, bg: 'paper', rects: () => cut([0, 0, innerWidth, innerHeight], six) },
-    { turn: 8, bg: 'lime', rects: () => cut(box('.sign'), edges) },
+    { turn: 8, bg: 'accent', rects: () => cut(box('.sign'), edges) },
   ].map((s, i) => ({ ...s, from: () => marks[i][0], to: () => marks[i][1] }));
 
   const parts = [$('#hero'), ...items, $('#lab'), $('#notes'), $('#about')];
@@ -44,13 +44,13 @@ async function start() {
   const film = stage($('#stage'), {
     image, edges, states,
     onmove(i, t) {
-      const from = rgb[i === 7 ? 'lime' : states[i].bg], to = rgb[states[i + 1]?.bg || 'lime'];
+      const from = rgb[i === 7 ? 'accent' : states[i].bg], to = rgb[states[i + 1]?.bg || 'accent'];
       const k = Math.min(1, Math.max(0, (t - 0.4) / 0.14)), s = k * k * (3 - 2 * k);
       const color = `rgb(${from.map((x, n) => Math.round(x + (to[n] - x) * s))})`;
       if (color !== shown) {
         shown = color;
         root.style.setProperty('--bg', color);
-        root.style.setProperty('--fg', from[1] + (to[1] - from[1]) * s > 128 ? '#0a0a0b' : '#f7f7f4');
+        root.style.setProperty('--fg', from[0] + (to[0] - from[0]) * s > 128 ? '#0c0d10' : '#ffffff');
       }
       const now = Math.min(parts.length - 1, t < (phone ? 0.03 : 0.16) ? i : t > (phone ? 0.55 : 0.78) ? i + 1 : -1);
       if (now !== active) { active = now; parts.forEach((p, n) => p.classList.toggle('now', n === now)); }

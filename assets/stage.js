@@ -1,8 +1,8 @@
 // 贯穿整页的六条缎带。滚动时依次变成：字标、四张软件截图、三幅图形、
-// 一束半扭的带子、「关于」的绿色背景，最后回到字标。
+// 一束半扭的带子、「关于」的纯色背景，最后回到字标。
 // 带子转过的半圈数就是面的编号，每一面画什么由着色器里的 skin 决定。
 const COLS = 6, ROWS = 72, PI = Math.PI;
-const WORD = 0, SHOT = 2, PRINT = 6, LIME = 7, SIGN = 8;
+const WORD = 0, SHOT = 2, PRINT = 6, FLAT = 7, SIGN = 8;
 
 const vertex = `#version 300 es
 in vec2 p; uniform vec4 rect; uniform vec2 view; out vec2 q;
@@ -16,7 +16,7 @@ precision highp float; precision highp sampler2DArray;
 in vec2 q; out vec4 color;
 uniform sampler2D turns, word; uniform sampler2DArray shots, prints;
 uniform int col; uniform float edges[7]; uniform vec4 rect;
-const vec3 PAPER=vec3(.969,.969,.957), INK=vec3(.039,.039,.043), LIMEC=vec3(.647,1.,.286);
+const vec3 PAPER=vec3(1.), INK=vec3(.047,.051,.063), ACCENT=vec3(1.,.302,.18);
 float node(int r){ return texelFetch(turns,ivec2(col,clamp(r,0,${ROWS - 1})),0).r; }
 vec2 turn(float v){
   float y=(1.-v)*float(${ROWS})-.5, i=floor(y), f=y-i; int r=int(i);
@@ -40,10 +40,10 @@ void main(){
   if(k<${SHOT}||k>=${SIGN}){
     float w=edges[col+1]-edges[col];
     a*=textureGrad(word,vec2(edges[col]+s*w,q.y),vec2(dx*w,0.),vec2(slope*w,dy)).a;
-    c=k<${SHOT}?(rear?LIMEC:PAPER):(rear?PAPER:INK);
+    c=k<${SHOT}?(rear?ACCENT:PAPER):(rear?PAPER:INK);
   }else if(k<${PRINT}) c=textureGrad(shots,vec3((float(col)+s)/6.,q.y,float(k-${SHOT})),vec2(dx/6.,0.),vec2(slope/6.,dy)).rgb;
   else if(k==${PRINT}) c=textureGrad(prints,vec3((float(col%2)+s)/2.,q.y,float(col/2)),vec2(dx/2.,0.),vec2(slope/2.,dy)).rgb;
-  else c=LIMEC;
+  else c=ACCENT;
   if(a<.004) discard;
   vec3 n=normalize(vec3(-sn,-side*t.y*half_/rect.w,cs)); if(n.z<0.) n=-n;
   vec3 e=normalize(vec3(q.x*.35,(q.y-.5)*.5,1.)), m=reflect(-e,n);

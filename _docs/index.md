@@ -6,7 +6,7 @@ titleTemplate: 使用教程与更新日志
 heading: 使用教程与更新日志
 products:
   - id: seedance
-    name: Seedance 导演
+    name: Seedance 导演 Skill
     text: 把剧本或一句想法，写成可以直接提交的视频提示词。
     image: /assets/work/seedance.webp
   - id: sparkprogram

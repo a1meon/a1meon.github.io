@@ -65,7 +65,7 @@ let seed = 6271;
 const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const particles = Array.from({ length: 17700 }, () => [random(), random(), random() - 0.5, random()]);
 function drift(g, w, h, t, x, y) {
-  g.fillStyle = '#e5e2d7';
+  g.fillStyle = '#dde3ea';
   g.fillRect(-w / 2, -h / 2, w, h);
   const d = Math.min(w, h);
   g.scale(d, d);
