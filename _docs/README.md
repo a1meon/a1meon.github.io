@@ -8,8 +8,9 @@
 | 更新日志 | 自动取自各仓库，见 `lib/sources.mjs` |
 | 早期版本 | `history/<产品>.json` |
 | 图片 | `public/img` |
-| 首页文字、配色和配图 | `index.md` |
+| 首页文字和配图 | `index.md`，图片在仓库的 `assets/work`，和主页共用 |
 | 颜色、字体和版式 | `.vitepress/theme/style.css` 开头 |
+| 扭转效果 | 仓库的 `assets/ribbon.js`，和主页共用 |
 
 改教程最快的办法：打开网页，点右上角「修改这一页」，在 GitHub 上改完保存，再运行一次同步。
 

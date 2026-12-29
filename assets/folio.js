@@ -1,104 +1,31 @@
-import { cover } from './editions.js';
+// 图形作品、笔记弹窗和复制邮箱。
 import { draw } from './prints.js';
-import { notes, projects } from './catalog.js?v=3';
+import { notes } from './catalog.js?v=4';
 
 const $ = (s) => document.querySelector(s);
-const items = [...document.querySelectorAll('.project')];
-const reader = $('#reader'),
-  exhibit = $('#exhibit');
+const reader = $('#reader'), exhibit = $('#exhibit');
 const article = reader.querySelector('article');
 const gallery = [...document.querySelectorAll('.print')];
 const artwork = $('#exhibit canvas');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const initial = [1.7, 4.7, 1.1];
-let selected = 0,
-  artworkId = 0,
-  hovered = -1,
-  playing = true,
-  lastFrame = 0,
-  lastPaint = 0;
+let artworkId = 0, hovered = -1, playing = true, lastFrame = 0, lastPaint = 0;
 const state = { time: 0, x: 0, y: 0, ratio: 1 };
 const aim = { x: 0, y: 0 };
 
-function projectCover(index) {
-  selected = index;
-  if (document.documentElement.classList.contains('journey')) return;
-  items.forEach((item, i) => item.classList.toggle('active', i === index));
-  const sample = $('#project-art canvas');
-  cover(sample, index);
-  if (!reduced.matches)
-    sample.animate(
-      [
-        { opacity: 0.45, transform: 'scale(1.065)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 460, easing: 'cubic-bezier(.22,.74,.22,1)' },
-    );
-}
-items.forEach((item, i) => {
-  item.addEventListener('pointerenter', () => {
-    if (selected !== i) projectCover(i);
-  });
-  item.addEventListener('focus', () => {
-    if (selected !== i) projectCover(i);
-  });
-  item.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    e.preventDefault();
-    location.hash = item.dataset.id;
-  });
-});
-$('#project-art').onclick = () => {
-  if (!document.documentElement.classList.contains('journey')) items[selected].click();
-};
-projectCover(0);
-
-// Turn the opening contact sheet into shortcuts, using each work's own renderer.
-let fromReel = false;
-const reel = $('.reel');
-const coverSource = document.createElement('canvas');
-[...items, ...gallery].forEach((item, i) => {
-  const { id } = item.dataset;
-  const thumb = document.createElement('a');
-  thumb.href = '#' + id;
-  thumb.setAttribute('aria-label', projects[id]?.title || item.querySelector('b').textContent);
-  thumb.addEventListener('click', (e) => {
-    if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) fromReel = true;
-  });
-  const tile = document.createElement('canvas');
-  tile.setAttribute('aria-hidden', 'true');
-  if (projects[id]) {
-    cover(coverSource, i);
-    tile.width = tile.height = 256;
-    tile.getContext('2d').drawImage(coverSource, 0, 0, 256, 256);
-  } else {
-    const n = i - items.length;
-    draw(tile, n, { time: initial[n], x: 0, y: 0, ratio: 1.25 }, 228);
-  }
-  thumb.append(tile);
-  reel.append(thumb);
-});
-coverSource.width = 0;
-
-const email = $('.contact a[href^="mailto:"]');
+const copy = $('#copy');
 let copyTimeout;
-$('#copy').onclick = async () => {
-  const status = $('#copy span');
+copy.onclick = async () => {
+  const email = $('.contact a[href^="mailto:"]');
   clearTimeout(copyTimeout);
   try {
     await navigator.clipboard.writeText(email.href.slice(7));
-    status.textContent = '邮箱已复制';
+    copy.textContent = '已复制';
   } catch {
-    const range = document.createRange();
-    range.selectNodeContents(email);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = '已选中邮箱，请手动复制';
+    getSelection().selectAllChildren(email);
+    copy.textContent = '已选中，请手动复制';
   }
-  copyTimeout = setTimeout(() => {
-    status.textContent = '';
-  }, 2400);
+  copyTimeout = setTimeout(() => (copy.textContent = '复制邮箱'), 2400);
 };
 
 function element(tag, text) {
@@ -106,48 +33,13 @@ function element(tag, text) {
   item.textContent = text;
   return item;
 }
-function link(title, href) {
-  const a = element('a', title);
-  a.setAttribute('href', href);
-  a.className = 'external';
-  const icon = $('.external .icon').cloneNode(true);
-  a.append(icon);
-  if (href.startsWith('https://')) {
-    a.target = '_blank';
-    a.rel = 'noopener';
-  }
-  return a;
-}
 
 function read(id) {
-  const project = projects[id],
-    entry = project || notes[id];
-  const index = items.findIndex((item) => item.dataset.id === id);
-  const heading = element('h2', entry.title);
+  const { title, lead, body } = notes[id];
+  const heading = element('h2', title), intro = element('p', lead);
   heading.id = 'read-title';
-  const lead = element('p', entry.lead);
-  lead.className = 'lead';
-  article.classList.toggle('note', !project);
-  article.replaceChildren(heading, lead);
-  $('.reader-bar span').textContent = entry.label;
-  if (project) {
-    projectCover(index);
-    const print = document.createElement('canvas');
-    cover(print, index);
-    print.setAttribute('aria-hidden', 'true');
-    article.append(print);
-  }
-  for (const [title, body] of entry.body) article.append(element('h3', title), element('p', body));
-  const links = document.createElement('div');
-  links.className = 'action-row';
-  if (project) {
-    if (project.release)
-      links.append(
-        link('版本与下载', 'https://github.com/a1meon/' + project.release + '/releases/latest'),
-      );
-    links.append(link('GitHub 仓库', items[index].href));
-  } else links.append(link(...entry.link));
-  article.append(links);
+  intro.className = 'lead';
+  article.replaceChildren(heading, intro, ...body.flatMap(([t, p]) => [element('h3', t), element('p', p)]));
   if (!reader.open) reader.showModal();
   reader.scrollTop = 0;
 }
@@ -163,8 +55,11 @@ function point(e) {
     draw(e.currentTarget, exhibit.open ? artworkId : hovered, state);
   }
 }
+// 舞台把这三张画布贴到缎带上，重画后要通知它。
+const tell = (i) => dispatchEvent(new CustomEvent('print', { detail: i }));
 function preview(i) {
   draw(gallery[i].querySelector('canvas'), i, { time: initial[i], x: 0, y: 0 });
+  tell(i);
 }
 function reset(i) {
   state.time = initial[i];
@@ -186,6 +81,7 @@ function animate(t) {
   state.x += (aim.x - state.x) * 0.19;
   state.y += (aim.y - state.y) * 0.19;
   draw(exhibit.open ? artwork : gallery[idx].querySelector('canvas'), idx, state);
+  if (!exhibit.open) tell(idx);
 }
 function tick(t) {
   if ((!exhibit.open && hovered === -1) || (exhibit.open && !playing)) {
@@ -248,32 +144,27 @@ function openPrint(i) {
   hovered = -1;
   reset(i);
   $('#display-title').textContent = gallery[i].querySelector('b').textContent;
-  $('.exhibit-controls p').textContent = [
-    '拖动调整光带的形态与倾角',
-    '拖动改变干涉中心的位置',
-    '拖动旋转粒子云',
-  ][i];
+  $('.exhibit-controls p').textContent = ['拖动改变形状和倾角', '拖动移动干涉中心', '拖动旋转'][i];
   setPlaying(!reduced.matches);
   if (!exhibit.open) exhibit.showModal();
   draw(artwork, i, state);
   start();
 }
 
-const projectIds = Object.keys(projects),
-  noteIds = Object.keys(notes);
+const noteIds = Object.keys(notes);
 const baseTitle = document.title;
 function route() {
   const id = location.hash.slice(1);
   const i = gallery.findIndex((item) => item.dataset.id === id);
-  const reading = projectIds.includes(id) || noteIds.includes(id);
+  const reading = noteIds.includes(id);
   if (!reading && reader.open) reader.close();
   if (i === -1 && exhibit.open) exhibit.close();
   if (reading) read(id);
   if (i !== -1) openPrint(i);
   document.title = reading
-    ? $('#read-title').textContent + ' — a1meon'
+    ? $('#read-title').textContent + ' - a1meon'
     : i !== -1
-      ? $('#display-title').textContent + ' — a1meon'
+      ? $('#display-title').textContent + ' - a1meon'
       : baseTitle;
 }
 for (const dialog of [reader, exhibit]) {
@@ -293,17 +184,24 @@ for (const dialog of [reader, exhibit]) {
     const id = location.hash.slice(1);
     const isCurrent =
       dialog === reader
-        ? projectIds.includes(id) || noteIds.includes(id)
+        ? noteIds.includes(id)
         : gallery.some((item) => item.dataset.id === id);
-    const origin = fromReel;
-    fromReel = false;
     if (isCurrent) {
-      const back = projectIds.includes(id) ? '#work' : noteIds.includes(id) ? '#notes' : '#lab';
-      history.replaceState(null, '', origin ? '#top' : back);
-      if (!origin && scrollY < innerHeight * 0.3) $(back).scrollIntoView({ behavior: 'instant' });
+      const back = noteIds.includes(id) ? '#notes' : '#lab';
+      history.replaceState(null, '', back);
+      if (scrollY < innerHeight * 0.3) $(back).scrollIntoView({ behavior: 'instant' });
       document.title = baseTitle;
     }
   });
 }
 addEventListener('hashchange', route);
 route();
+
+// 顶栏标出当前所在的部分。
+const links = [...document.querySelectorAll('header nav a[href^="#"]')];
+const mark = () => {
+  const now = links.findLast((a) => $(a.hash).getBoundingClientRect().top < innerHeight * 0.4);
+  links.forEach((a) => a.classList.toggle('current', a === now));
+};
+addEventListener('scroll', mark, { passive: true });
+mark();

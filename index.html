@@ -3,325 +3,167 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>a1meon — Software &amp; Generative Art</title>
-    <meta
-      name="description"
-      content="a1meon 的软件与视觉作品集，收录桌面应用、影像创作工具、交互式生成艺术与创作手记。"
-    />
+    <title>a1meon</title>
+    <meta name="description" content="a1meon 的软件：Seedance 导演 Skill、SparkProgram MCP、轻图和 Voluma。" />
     <link rel="canonical" href="https://a1meon.github.io/" />
-    <meta property="og:title" content="a1meon — Software &amp; Generative Art" />
+    <meta property="og:title" content="a1meon" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://a1meon.github.io/" />
-    <meta
-      property="og:description"
-      content="a1meon 的软件与视觉作品集，收录桌面应用、影像创作工具、交互式生成艺术与创作手记。"
-    />
-    <meta property="og:image" content="https://a1meon.github.io/assets/cover.jpg" />
+    <meta property="og:description" content="Seedance 导演 Skill、SparkProgram MCP、轻图和 Voluma。" />
+    <meta property="og:image" content="https://a1meon.github.io/assets/cover.jpg?v=4" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="840" />
-    <meta property="og:image:alt" content="a1meon 交互式金属雕塑" />
+    <meta property="og:image:alt" content="a1meon 扭转字标" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#070707" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" as="font" href="assets/fonts/archivo.woff2" type="font/woff2" crossorigin />
-    <link rel="modulepreload" href="assets/lib/three.js" />
-    <link rel="stylesheet" href="assets/stage.css?v=3" />
-    <link rel="stylesheet" href="assets/folio.css?v=3" />
+    <link rel="modulepreload" href="assets/ribbon.js?v=4" />
+    <link rel="modulepreload" href="assets/stage.js?v=4" />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
   </head>
   <body id="top">
-    <noscript
-      ><style>
-        .deck .tools,
-        .deck .selector,
-        #sound,
-        #lab,
-        #notes,
-        #links a[href='#lab'],
-        #links a[href='#notes'],
-        .preview-rail,
-        .reel {
-          display: none;
-        }
-        #stage h1 {
-          opacity: 0;
-        }
-        header {
-          transform: none;
-          background: var(--night);
-        }
-        .index-entry {
-          bottom: 0;
-        }
-        #stage::after {
-          content: '';
-          position: absolute;
-          inset: 0 0 9%;
-          background: url(assets/cover.jpg) center / contain no-repeat;
-        }
-        .work-layout {
-          display: block;
-        }
-      </style></noscript
-    >
+    <canvas id="stage" aria-hidden="true"></canvas>
     <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h25M18 6l10 10-10 10" /></symbol>
-      <symbol id="plus" viewBox="0 0 16 16"><path d="M1 8h14M8 1v14" /></symbol>
-      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
-      <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6" /></symbol>
-      <symbol id="monogram" viewBox="0 0 54 36" preserveAspectRatio="none">
-        <path
-          fill="currentColor"
-          d="M0 35 19 1h9L9 35zm13 0L32 1h9L22 35zm13 0L45 1h9L35 35zm15 0 7-12.5L54 35Z"
-        />
-      </symbol>
-      <symbol id="copy-icon" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="13" height="13" />
-        <path d="M16 5V3H3v13h2" />
-      </symbol>
+      <symbol id="close" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" /></symbol>
     </svg>
     <header>
-      <a href="#top" id="home" aria-label="a1meon 首页，重置视角">
-        <svg class="mark" aria-hidden="true" viewBox="0 0 54 36"><use href="#monogram" /></svg>
-        <span class="practice" lang="en">Software &amp;<br />Generative Art</span>
-        <span class="brand">a1meon</span>
-      </a>
-      <nav id="links" aria-label="主导航">
-        <a href="#work">软件<sup>04</sup></a>
-        <a href="#lab">视觉<sup>03</sup></a>
-        <a href="#notes">手记</a>
+      <a href="#top" class="brand"
+        ><svg viewBox="0 0 54 36" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 35 19 1h9L9 35zm13 0L32 1h9L22 35zm13 0L45 1h9L35 35zm15 0 7-12.5L54 35Z"
+          /></svg
+        >a1meon</a
+      >
+      <nav aria-label="主导航">
+        <a href="#work">软件</a>
+        <a href="#lab">图形</a>
+        <a href="#notes">笔记</a>
         <a href="#about">关于</a>
-        <a class="external" href="https://github.com/a1meon" target="_blank" rel="noopener"
-          >GitHub<svg class="icon"><use href="#arrow" /></svg
-        ></a>
+        <a href="/docs/">文档</a>
       </nav>
     </header>
+
     <main>
-      <section id="stage" aria-label="a1meon">
+      <section id="hero">
         <h1>A1MEON</h1>
-        <canvas
-          id="art"
-          tabindex="0"
-          aria-label="交互雕塑。拖动旋转，长按展开，双击复位。键盘左右键切换形态，空格键展开。"
-        ></canvas>
-
-        <div class="deck">
-          <section class="selector" aria-label="切换雕塑">
-            <div class="arrows">
-              <button id="prev" aria-label="上一个">
-                <svg class="icon"><use href="#arrow" /></svg>
-              </button>
-              <button id="next" aria-label="下一个">
-                <svg class="icon"><use href="#arrow" /></svg>
-              </button>
-            </div>
-            <div class="caption" aria-live="polite" aria-atomic="true">
-              <div class="count"><span id="number">01</span><span class="rule"></span>06</div>
-              <h2 id="name" lang="en">Aperture</h2>
-            </div>
-          </section>
-          <div class="index-entry">
-            <nav class="reel" aria-label="作品速览"></nav>
-            <a id="explore" href="#work"
-              >作品索引<svg class="icon"><use href="#arrow" /></svg
-            ></a>
-          </div>
-          <div class="tools">
-            <div id="hint">拖动旋转　长按展开</div>
-            <button id="sound" aria-pressed="false" aria-label="交互音效" title="交互音效">
-              <span class="wave" aria-hidden="true"
-                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-              ></span>
-              <span id="sound-state">Off</span>
-            </button>
-            <div id="palette" role="group" aria-label="材质">
-              <button aria-pressed="true" aria-label="荧光绿" title="荧光绿" data-pigment="3">
-                <span></span>
-              </button>
-              <button aria-pressed="false" data-pigment="0" aria-label="钴蓝" title="钴蓝">
-                <span></span>
-              </button>
-              <button aria-pressed="false" aria-label="银铬" data-pigment="1" title="银铬">
-                <span></span>
-              </button>
-              <button aria-pressed="false" aria-label="朱红" data-pigment="2" title="朱红">
-                <span></span>
-              </button>
-            </div>
-            <button id="focus" title="沉浸模式" aria-pressed="false" aria-label="沉浸模式">
-              <svg class="icon"><use href="#expand" /></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-      <section class="block work" id="work" aria-labelledby="work-title">
-        <div class="work-mast" lang="en" aria-hidden="true"><span>Work</span><span>Index</span></div>
-        <div class="work-layout">
-          <div class="index-bar">
-            <h2 id="work-title"><span>01</span>软件作品 <b lang="en">Software (04)</b></h2>
-            <a
-              href="https://github.com/a1meon?tab=repositories"
-              class="external"
-              target="_blank"
-              rel="noopener"
-              >全部仓库 <svg class="icon"><use href="#arrow" /></svg
-            ></a>
-          </div>
-          <div class="preview-rail">
-            <div id="project-art" aria-hidden="true">
-              <canvas></canvas>
-              <div class="scale"><span>01</span><i></i><span>04</span></div>
-            </div>
-          </div>
-          <div class="projects">
-            <a class="project active" href="https://github.com/a1meon/Voluma" data-id="voluma">
-              <span class="serial" aria-hidden="true">S.01</span>
-              <span class="platform">WINDOWS</span>
-              <h3>Voluma</h3>
-              <p>磁盘空间分析与应用缓存迁移</p>
-              <svg class="icon"><use href="#arrow" /></svg>
-            </a>
-            <a class="project" href="https://github.com/a1meon/qingtu" data-id="qingtu">
-              <span class="serial" aria-hidden="true">S.02</span>
-              <span class="platform">MACOS + WINDOWS</span>
-              <h3>Qingtu</h3>
-              <p>轻图 · 图像压缩、裁剪与拼接</p>
-              <svg class="icon"><use href="#arrow" /></svg>
-            </a>
-            <a class="project" href="https://github.com/a1meon/prompt_manager" data-id="prompt">
-              <span class="serial" aria-hidden="true">S.03</span>
-              <span class="platform">WINDOWS</span>
-              <h3 class="long">Prompt <br />Manager</h3>
-              <p>提示词模板管理与批量生成</p>
-              <svg class="icon"><use href="#arrow" /></svg>
-            </a>
-            <a class="project" href="https://github.com/a1meon/seedance25-director" data-id="director">
-              <span class="serial" aria-hidden="true">S.04</span>
-              <span class="platform">Claude Skill</span>
-              <h3 class="long">Seedance <br />Director</h3>
-              <p>分镜设计与视频提示词生成</p>
-              <svg class="icon"><use href="#arrow" /></svg>
-            </a>
-          </div>
+        <div class="intro">
+          <p>桌面软件与 AI 视频工具</p>
+          <a href="#work">查看软件<svg class="icon down"><use href="#arrow" /></svg></a>
         </div>
       </section>
 
-      <section id="lab" class="block dark" aria-labelledby="lab-title">
-        <div class="kicker">02<span></span>视觉实验</div>
-        <div class="heading">
-          <h2 id="lab-title" lang="en">Visual Studies<sup>(03)</sup></h2>
+      <section id="work" aria-label="软件">
+        <div class="view" aria-hidden="true"><div class="frame"></div></div>
+        <div class="list">
+          <article id="seedance" data-image="assets/work/seedance.jpg">
+            <img src="assets/work/seedance.jpg" alt="用白模预演的打斗镜头" loading="lazy" width="1600" height="1000" />
+            <h2>Seedance Director</h2>
+            <p>把剧本或一句想法写成 Seedance 视频提示词，包括分镜、站位、表演、台词和打斗动作。可以按段落编号续写，也可以只改其中一个镜头。</p>
+            <p class="meta">Claude Skill</p>
+            <div class="links">
+              <a href="/docs/seedance/guide.html">使用指南</a>
+              <a href="/docs/seedance/changelog.html">更新日志</a>
+              <a href="https://github.com/a1meon/seedance25-director">GitHub</a>
+            </div>
+          </article>
+          <article id="sparkprogram" data-image="assets/work/sparkprogram.jpg">
+            <img src="assets/work/sparkprogram.jpg" alt="在对话里播放和选片" loading="lazy" width="1600" height="1000" />
+            <h2>SparkProgram MCP</h2>
+            <p>让 Codex 和 Claude 直接操作 SparkAI：上传参考素材、生成视频、逐镜选片，并在播放器里写修改意见。非官方项目。</p>
+            <p class="meta">Windows、macOS</p>
+            <div class="links">
+              <a href="/docs/sparkprogram/guide.html">使用指南</a>
+              <a href="/docs/sparkprogram/changelog.html">更新日志</a>
+              <a href="https://github.com/a1meon/sparkprogram-mcp">GitHub</a>
+            </div>
+          </article>
+          <article id="qingtu" data-image="assets/work/qingtu.jpg">
+            <img src="assets/work/qingtu.jpg" alt="轻图的压缩前后对比" loading="lazy" width="1600" height="1000" />
+            <h2>轻图</h2>
+            <p>压缩、拼接、裁剪图片和调色。可以限定导出文件的大小，并对比压缩前后的细节。图片在本机处理，不上传。</p>
+            <p class="meta">Windows、macOS</p>
+            <div class="links">
+              <a href="https://github.com/a1meon/qingtu/releases/latest">下载</a>
+              <a href="/docs/qingtu/guide.html">使用指南</a>
+              <a href="/docs/qingtu/changelog.html">更新日志</a>
+              <a href="https://github.com/a1meon/qingtu">GitHub</a>
+            </div>
+          </article>
+          <article id="voluma" data-image="assets/work/voluma.jpg">
+            <img src="assets/work/voluma.jpg" alt="Voluma 的空间分析" loading="lazy" width="1600" height="1000" />
+            <h2>Voluma</h2>
+            <p>查看磁盘空间和内存被什么占用，找出可以清理的缓存。Windows 版还能把应用缓存迁移到其他磁盘。</p>
+            <p class="meta">Windows、macOS</p>
+            <div class="links">
+              <a href="https://github.com/a1meon/Voluma/releases/latest">下载</a>
+              <a href="/docs/voluma/guide.html">使用指南</a>
+              <a href="/docs/voluma/changelog.html">更新日志</a>
+              <a href="https://github.com/a1meon/Voluma">GitHub</a>
+            </div>
+          </article>
         </div>
+      </section>
+
+      <section id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title">图形</h2>
+        <p class="sub">在浏览器里实时绘制，打开后可以拖动，也可以导出 PNG。</p>
         <div class="prints">
-          <button class="print" data-id="afterimage">
-            <canvas aria-hidden="true"></canvas>
-            <span
-              ><small>V.01</small><b>Afterimage</b>余像<svg class="icon"><use href="#expand" /></svg
-            ></span>
-            <span class="print-caption">140 条曲线汇成光带，交叠处亮度递增。</span>
-          </button>
-          <button class="print" data-id="moire">
-            <canvas aria-hidden="true"></canvas>
-            <span
-              ><small>V.02</small><b>Moiré</b>干涉<svg class="icon"><use href="#expand" /></svg
-            ></span>
-            <span class="print-caption">两组线条交错，形成缓慢移动的明暗条纹。</span>
-          </button>
-          <button class="print" data-id="drift">
-            <canvas aria-hidden="true"></canvas>
-            <span
-              ><small>V.03</small><b>Drift</b>漂移<svg class="icon"><use href="#expand" /></svg
-            ></span>
-            <span class="print-caption">17,700 个粒子勾勒出不断扭转的环面。</span>
-          </button>
+          <button class="print" data-id="afterimage"><canvas aria-hidden="true"></canvas><b>余像</b></button>
+          <button class="print" data-id="moire"><canvas aria-hidden="true"></canvas><b>干涉</b></button>
+          <button class="print" data-id="drift"><canvas aria-hidden="true"></canvas><b>漂移</b></button>
         </div>
       </section>
 
-      <section id="notes" class="block" aria-labelledby="notes-title">
-        <div class="kicker">03<span></span>创作手记</div>
-        <div class="writing">
-          <div class="heading">
-            <h2 id="notes-title" lang="en">Notes<sup>(03)</sup></h2>
-          </div>
-          <div class="stories">
-            <a class="story" href="#plates"
-              ><span>01 &nbsp; / &nbsp; WEBGL</span>
-              <h3>字标与深度测试</h3>
-              <svg class="icon"><use href="#arrow" /></svg
-            ></a>
-            <a class="story" href="#pixel"
-              ><span>02 &nbsp; / &nbsp; QINGTU</span>
-              <h3>图像拼接中的舍入误差</h3>
-              <svg class="icon"><use href="#arrow" /></svg
-            ></a>
-            <a class="story" href="#cut"
-              ><span>03 &nbsp; / &nbsp; EDITING</span>
-              <h3>同一场戏的两种剪法</h3>
-              <svg class="icon"><use href="#arrow" /></svg
-            ></a>
-          </div>
+      <section id="notes" aria-labelledby="notes-title">
+        <div>
+          <h2 id="notes-title">笔记</h2>
+          <div class="knot" aria-hidden="true"></div>
+        </div>
+        <div class="stories">
+          <a href="#ribbon"><b>首页的六条带子</b><span>WebGL</span></a>
+          <a href="#pixel"><b>拼图右侧多出的一条透明边</b><span>轻图</span></a>
+          <a href="#cut"><b>「听见敲门声，切近景」怎么写清楚</b><span>分镜</span></a>
         </div>
       </section>
     </main>
-    <footer id="about" class="block">
-      <div class="kicker">04<span></span>关于</div>
-      <div class="bio">
-        <h2 lang="en">About</h2>
-        <div>
-          <p>a1meon <span>软件开发与视觉创作</span></p>
-          <p>我为 Windows 和 macOS 开发桌面应用，也为影像创作者设计分镜工具。</p>
-          <p>
-            《余像》《干涉》《漂移》在浏览器中实时生成。我用代码设定线条与粒子的运动规律，观看者决定构图和定格的时机。
-          </p>
+
+    <footer id="about">
+      <div class="top">
+        <h2>关于</h2>
+        <div class="bio">
+        <p>a1meon 开发桌面软件和 AI 视频工具。</p>
+        <p>安装方法、使用指南和历次更新都在<a href="/docs/">文档</a>里。遇到问题，可以在对应的 GitHub 仓库提 Issue，或发邮件。</p>
         </div>
       </div>
+      <div class="sign" aria-hidden="true"></div>
       <div class="contact">
-        <a href="mailto:3354901972@qq.com"
-          >3354901972@qq.com <svg class="icon"><use href="#arrow" /></svg
-        ></a>
-        <button id="copy" aria-label="复制邮箱地址" title="复制邮箱地址">
-          <svg class="icon"><use href="#copy-icon" /></svg><span role="status"></span>
-        </button>
-        <a href="https://github.com/a1meon" target="_blank" rel="noopener"
-          >GitHub <svg class="icon"><use href="#arrow" /></svg
-        ></a>
-        <a href="https://space.bilibili.com/269831862" target="_blank" rel="noopener"
-          >Bilibili <svg class="icon"><use href="#arrow" /></svg
-        ></a>
-        <a href="#top" class="backtop"
-          >返回顶部<svg class="icon"><use href="#arrow" /></svg
-        ></a>
-      </div>
-      <div class="signature" aria-hidden="true">
-        <svg viewBox="0 1 54 34" preserveAspectRatio="none">
-          <use href="#monogram" width="54" height="36" />
-        </svg>
+        <a href="mailto:3354901972@qq.com">3354901972@qq.com</a>
+        <button id="copy">复制邮箱</button>
+        <a href="https://github.com/a1meon">GitHub</a>
+        <a href="#top" class="backtop">返回顶部</a>
       </div>
     </footer>
+
     <dialog id="reader" aria-labelledby="read-title">
-      <div class="reader-bar">
-        <span></span
-        ><button class="close" aria-label="关闭">
-          <svg class="icon"><use href="#plus" /></svg>
-        </button>
-      </div>
+      <button class="close" aria-label="关闭"><svg class="icon"><use href="#close" /></svg></button>
       <article></article>
     </dialog>
     <dialog id="exhibit" aria-labelledby="display-title">
       <canvas></canvas>
       <div class="exhibit-menu">
         <h2 id="display-title"></h2>
-        <button class="close" aria-label="关闭">
-          <svg class="icon"><use href="#plus" /></svg>
-        </button>
+        <button class="close" aria-label="关闭"><svg class="icon"><use href="#close" /></svg></button>
       </div>
       <div class="exhibit-controls">
         <p></p>
-        <button id="pause">暂停</button
-        ><button id="export" title="导出当前画面，长边 3000 像素">
-          导出 PNG <svg class="icon"><use href="#arrow" /></svg>
-        </button>
+        <button id="pause">暂停</button>
+        <button id="export" title="长边 3000 像素">导出 PNG</button>
       </div>
     </dialog>
-    <script type="module" src="assets/main.js?v=3"></script>
-    <script type="module" src="assets/folio.js?v=3"></script>
+    <script type="module" src="assets/home.js?v=4"></script>
+    <script type="module" src="assets/folio.js?v=4"></script>
   </body>
 </html>

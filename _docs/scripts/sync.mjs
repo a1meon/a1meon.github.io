@@ -16,6 +16,7 @@ run('node', 'scripts/pull.mjs');
 // 源文件没变就不重新构建，避免产生没有意义的提交。
 const hash = createHash('sha256');
 for (const f of out('git', 'ls-files', '-co', '--exclude-standard', '.').split('\n').sort()) if (existsSync(cwd + f)) hash.update(f).update(readFileSync(cwd + f));
+hash.update(readFileSync(cwd + '../assets/ribbon.js')); // 首页效果和主页共用
 const mark = cwd + '../docs/source.txt', now = hash.digest('hex');
 if (!existsSync(mark) || readFileSync(mark, 'utf8') !== now) {
   run('npx', 'vitepress', 'build');
