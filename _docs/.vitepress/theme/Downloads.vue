@@ -8,7 +8,7 @@ const props = defineProps({ id: String });
 const v = ref(data.find((x) => x.id === props.id).latest);
 onMounted(async () => { try { const [top] = await live(props.id); if (newer(top.v, v.value)) v.value = top.v; } catch {} });
 const rows = computed(() => {
-  if (props.id === 'voluma') return [['Windows 64 位', 'Voluma.exe']];
+  if (props.id === 'voluma') return [['Windows 10 / 11，64 位', 'Voluma.exe'], ['macOS 13 及以上，Apple 和 Intel 芯片通用', 'Voluma.dmg']];
   const n = `Qingtu-${v.value}`;
   return [['Mac，Apple 芯片', `${n}-mac-arm64.dmg`], ['Mac，Intel 芯片', `${n}-mac-x64.dmg`], ['Windows 64 位', `${n}-win-x64.exe`]];
 });

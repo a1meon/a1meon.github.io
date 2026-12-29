@@ -28,12 +28,12 @@ async function lark(args, content) {
 }
 
 const outsideCode = (s, f) => s.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((x, i) => (i % 2 ? x : f(x))).join('');
-const escape = (s) => outsideCode(s, (x) => x.replace(/([$~<])/g, '\\$1').replace(/(?<=\w)_(?=\w)/g, '\\_').replace(/\[(?![^\]\n]*\]\()/g, '\\['));
+const escape = (s) => outsideCode(s.replace(/^> \[!(\w+)\]\n/gm, ''), (x) => x.replace(/([$~<])/g, '\\$1').replace(/(?<=\w)_(?=\w)/g, '\\_').replace(/\[(?![^\]\n]*\]\()/g, '\\['));
 
 // 站点 Markdown 转飞书 Markdown。
 function page(src, id, latest) {
   const file = (f) => `https://github.com/${PRODUCTS[id].repo}/releases/download/v${latest}/${f}`;
-  const rows = id === 'voluma' ? [['Windows 64 位', 'Voluma.exe']]
+  const rows = id === 'voluma' ? [['Windows 10 / 11，64 位', 'Voluma.exe'], ['macOS 13 及以上，Apple 和 Intel 芯片通用', 'Voluma.dmg']]
     : [['Mac，Apple 芯片', `Qingtu-${latest}-mac-arm64.dmg`], ['Mac，Intel 芯片', `Qingtu-${latest}-mac-x64.dmg`], ['Windows 64 位', `Qingtu-${latest}-win-x64.exe`]];
   const table = `| 最新版 ${latest} | 下载 |\n| --- | --- |\n` + rows.map(([os, f]) => `| ${os} | ${id === 'qingtu' ? `[国内下载](https://cnb.cool/a1meon/qingtu/-/releases/download/v${latest}/${f}) ` : ''}[GitHub](${file(f)}) |`).join('\n');
   return outsideCode(src.replace(/^---[\s\S]*?\n---\n/, '').replace(/^# .*\n/m, ''), (x) => x

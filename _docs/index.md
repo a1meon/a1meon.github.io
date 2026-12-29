@@ -27,7 +27,7 @@ features:
     link: /qingtu/
     linkText: 开始使用
   - title: Voluma
-    details: 看清 Windows 磁盘被什么占用，把缓存和新应用移到别的盘。
+    details: 看清 Windows 和 Mac 磁盘被什么占用，找出能清理的缓存。
     link: /voluma/
     linkText: 开始使用
 ---

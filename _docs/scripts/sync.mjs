@@ -16,6 +16,9 @@ if (!has('--no-push')) {
   run('git', 'add', '-A', '--', '.', '../docs');
   if (out('git', 'status', '--porcelain', '--', '.', '../docs')) {
     run('git', 'commit', '-q', '-m', '同步使用教程与更新日志', '--', '.', '../docs');
+  }
+  // 上次推送失败时，这次会补推。
+  if (out('git', 'rev-list', '--count', '@{u}..HEAD') !== '0') {
     run('git', 'push', '-q');
     console.log('网页已推送，约一两分钟后生效');
   } else console.log('网页没有变化');

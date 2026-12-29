@@ -15,6 +15,15 @@ npm run dev    # 本地预览
 npm run sync   # 拉取更新日志，重建网页，推送，并同步飞书
 ```
 
+## 自动同步
+
+```bash
+npm run auto on    # 在这台 Mac 上每小时同步一次
+npm run auto off   # 关闭
+```
+
+更新日志只写在各产品的 GitHub 仓库，教程只改这里的 Markdown，网页和飞书都会跟着更新。
+
 网页打开时会直接读取 GitHub，新版本不用重新构建也会显示。运行 `npm run sync` 后会写进网页和飞书文档。
 
 `feishu.local.json` 记录飞书文档的位置，只存在本机，不提交。

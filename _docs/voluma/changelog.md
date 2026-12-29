@@ -18,6 +18,23 @@ editLink: false
 
 <p class="when">2026-12-25　<a href="https://github.com/a1meon/Voluma/releases/tag/v2.4.0" target="_blank" rel="noreferrer">原始记录</a></p>
 
+**下载 Voluma 2.4.0**
+
+**macOS 首次发布**
+
+- 在“空间分析”中选取文件夹或磁盘，用树图查找占用最大的项目。按 `⌘F` 搜索，按 `⌘R` 同步变化并保留当前视图。
+- 在“删除建议”列查看处理方式。旧缓存需经检查和确认才会移至废纸篓，程序不会自动清空废纸篓。
+- 在“内存管理”中查看应用排行和系统内存压力。可按需开启新应用、低空间和大量写入提醒。
+
+> [!IMPORTANT]
+> 这个版本的 Mac 应用仅使用本地签名，未通过 Apple 公证，首次打开时 macOS 可能会阻止运行。[Apple 关于安全打开 App 的说明](https://support.apple.com/zh-cn/102445)
+
+将 DMG 和校验文件放在同一文件夹，在该文件夹中运行 `shasum -a 256 -c Voluma.dmg.sha256` 检查文件完整性。校验通过时会显示 `Voluma.dmg: OK`。
+
+Mac 版使用 [`80f9dcf` 的源码](https://github.com/a1meon/Voluma/tree/80f9dcf06a990bba17861106c15effc150323e17/macOS) 构建。[下载对应源码 ZIP](https://github.com/a1meon/Voluma/archive/80f9dcf06a990bba17861106c15effc150323e17.zip)。GitHub 页面底部自动生成的 **Source code** 对应原 Windows 版标签。
+
+**Windows 更新**
+
 **安装自动换盘**
 
 在 **设置 → 应用安装** 打开 **自动安装到其他磁盘**，按提示授予管理员权限。此功能默认关闭。开启后，可以直接运行安装包，不用拖入 Voluma。
