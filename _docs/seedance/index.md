@@ -1,19 +1,13 @@
 # 安装与第一条提示词
 
-Seedance 导演 Skill 装在 Claude 里使用。你给它剧本、分镜或一句想法，它写出可以直接提交给 **Seedance 2.6**（兼容 2.5）的中文提示词。文戏、打戏、特效戏都能写。它只写提示词，不会替你提交生成。
+Seedance 导演 Skill 装在 Claude 里使用。你给它剧本、分镜或一句想法，它写出可以直接提交给 **Seedance 2.5**（兼容 2.6）的中文提示词。文戏、打戏、特效戏都能写。它只写提示词，不会替你提交生成。
 
 ## 安装
 
-**在 Claude Code 里**，把下面这句话发给 Claude：
+**在 Claude Code / Codex 里**，把下面这句话发给 Claude：
 
 ```text
-请从 https://github.com/a1meon/seedance25-director 安装这个 skill 到 ~/.claude/skills/，如果有旧版本，先告诉我再删除。
-```
-
-也可以自己克隆，文件夹名里的版本号换成当前版本：
-
-```bash
-git clone https://github.com/a1meon/seedance25-director.git ~/.claude/skills/seedance25-director-v6-0
+请从 https://github.com/a1meon/seedance25-director 安装这个 skill 。
 ```
 
 **在 claude.ai 网页、桌面或手机上**，先把仓库打包成 zip，再到「设置 → 功能 → Skills」上传。
@@ -25,7 +19,7 @@ git clone https://github.com/a1meon/seedance25-director.git ~/.claude/skills/see
 直接说需求，提到 Seedance、即梦、视频提示词、分镜、打戏等词就会自动启用。
 
 ```text
-帮我把这场戏写成 Seedance 2.6 提示词，电视剧，16:9，30 秒。
+帮我把这场戏写成 Seedance 2.5 提示词，电视剧，16:9，30 秒。
 @图片1 是沈知微，@图片2 是陆沉，@图片3 是客厅。
 （贴剧本）
 ```
@@ -65,7 +59,7 @@ git clone https://github.com/a1meon/seedance25-director.git ~/.claude/skills/see
 
 1. 复制代码块里的内容，粘贴到 Seedance。
 2. 画幅和时长在 Seedance 页面里设置，按「参数建议」选。
-3. 按「本段需要上传」的顺序上传素材。标了「未上传，请补」的，是跨段保持一致需要、你还没给的图。
-4. 记下**段落 ID**，以后修改和续写都靠它。
+3. 按「本段需要上传」的顺序上传素材。标了「未上传，请补」的，是跨段保持一致需要、还没给的图。
+4. **段落 ID**，以后修改和续写都靠它。
 
-接下来看[使用方法](./guide)：分镜你来定，或者交给 AI 来定，两种写法都有例子。想知道 Seedance 吃哪一套写法，看[提示词指南](./prompt)。
+接下来看[使用方法](./guide)：分镜自己写，或者用 AI 。想知道 Seedance 特性和生成技巧，看[提示词指南](./prompt)。
