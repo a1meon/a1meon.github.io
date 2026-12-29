@@ -1,6 +1,8 @@
 // 一条命令同步：拉取 GitHub 更新日志 → 重建网页 → 更新飞书 → 提交并推送网页。
 // 加 --no-push 只在本地更新，加 --no-feishu 跳过飞书。
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const cwd = fileURLToPath(new URL('../', import.meta.url));
@@ -11,7 +13,14 @@ const out = (cmd, ...args) => execFileSync(cmd, args, { cwd, encoding: 'utf8' })
 if (!process.env.GITHUB_TOKEN) try { process.env.GITHUB_TOKEN = out('gh', 'auth', 'token'); } catch {}
 if (!has('--no-push')) run('git', 'pull', '--ff-only', '-q');
 run('node', 'scripts/pull.mjs');
-run('npx', 'vitepress', 'build');
+// 源文件没变就不重新构建，避免产生没有意义的提交。
+const hash = createHash('sha256');
+for (const f of out('git', 'ls-files', '-co', '--exclude-standard', '.').split('\n').sort()) if (existsSync(cwd + f)) hash.update(f).update(readFileSync(cwd + f));
+const mark = cwd + '../docs/source.txt', now = hash.digest('hex');
+if (!existsSync(mark) || readFileSync(mark, 'utf8') !== now) {
+  run('npx', 'vitepress', 'build');
+  writeFileSync(mark, now);
+}
 if (!has('--no-push')) {
   run('git', 'add', '-A', '--', '.', '../docs');
   if (out('git', 'status', '--porcelain', '--', '.', '../docs')) {

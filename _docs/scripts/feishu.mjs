@@ -28,7 +28,12 @@ async function lark(args, content) {
 }
 
 const outsideCode = (s, f) => s.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((x, i) => (i % 2 ? x : f(x))).join('');
-const escape = (s) => outsideCode(s.replace(/^> \[!(\w+)\]\n/gm, ''), (x) => x.replace(/([$~<])/g, '\\$1').replace(/(?<=\w)_(?=\w)/g, '\\_').replace(/\[(?![^\]\n]*\]\()/g, '\\['));
+const escape = (s) => {
+  const code = [];
+  return s.replace(/^> \[!(\w+)\]\n/gm, '').replace(/```[\s\S]*?```|`[^`\n]*`/g, (x) => `\u0001${code.push(x) - 1}\u0002`)
+    .replace(/([$~<])/g, '\\$1').replace(/(?<=\w)_(?=\w)/g, '\\_').replace(/\[(?![^\]\n]*\]\()/g, '\\[')
+    .replace(/\u0001(\d+)\u0002/g, (_, i) => code[i]);
+};
 
 // 站点 Markdown 转飞书 Markdown。
 function page(src, id, latest) {
