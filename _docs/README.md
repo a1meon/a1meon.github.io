@@ -1,0 +1,22 @@
+# 文档站源文件
+
+网页发布在 https://a1meon.github.io/docs/ ，由 `_docs` 构建到 `docs`。请不要手改 `docs`。
+
+| 内容 | 位置 |
+| --- | --- |
+| 教程 | `<产品>/index.md`、`<产品>/guide.md` |
+| 更新日志 | 自动取自各仓库，见 `lib/sources.mjs` |
+| 早期版本 | `history/<产品>.json` |
+| 图片 | `public/img` |
+
+```bash
+npm ci
+npm run dev    # 本地预览
+npm run sync   # 拉取更新日志，重建网页，推送，并同步飞书
+```
+
+网页打开时会直接读取 GitHub，新版本不用重新构建也会显示。运行 `npm run sync` 后会写进网页和飞书文档。
+
+`feishu.local.json` 记录飞书文档的位置，只存在本机，不提交。
+
+电影画面取自 Blender 基金会的短片 [Tears of Steel](https://mango.blender.org/)，CC BY 3.0 授权。
