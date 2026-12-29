@@ -11,7 +11,10 @@ const go = (id, page = '') => withBase(`/${id}/${page}`);
 <template>
   <main class="home">
     <header class="home-head">
-      <h1>{{ f.heading }}</h1>
+      <div>
+        <h1>{{ f.heading }}</h1>
+        <img :src="withBase('/img/home-form.jpg')" alt="" width="1180" height="980">
+      </div>
     </header>
     <section class="home-grid" aria-label="产品">
       <article v-for="p in f.products" :key="p.id">
@@ -26,6 +29,5 @@ const go = (id, page = '') => withBase(`/${id}/${page}`);
       </article>
     </section>
     <Recent />
-    <p class="home-credit">{{ f.credit }}</p>
   </main>
 </template>

@@ -21,7 +21,6 @@ products:
     name: Voluma
     text: 看清磁盘被什么占用，找出能清理的缓存。
     image: /img/home-voluma.jpg
-credit: 播放器画面取自 Blender 基金会的短片 Tears of Steel，CC BY 3.0 授权，不是 Seedance 生成的视频。
 ---
 
 <Home />
