@@ -8,7 +8,23 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/sparkprogram.json。 -->
 
-<LiveLog id="sparkprogram" latest="0.17.1" :count="22" />
+<LiveLog id="sparkprogram" latest="0.17.2" :count="23" />
+
+<details class="rel"><summary>
+
+## 0.17.2 {#v0-17-2}
+
+<p>Prepare upcoming clips so continuous playback switches without a pause</p><time>2026-12-29</time>
+
+</summary><div class="rel-body">
+
+Look up the next films and decode the first frame of the next two clips
+while the current one plays, then swap at the cut. Touching shots of one
+film play on without a seek. Stopping cancels a film that is still loading.
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/5e184fd05d28941fceb3f54221a4b641868b32bc" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -129,6 +145,8 @@ editLink: false
 
 </div>
 
+<details class="older"><summary>更早的 13 个版本</summary>
+
 <div class="rel flat">
 
 ## 0.11.0 {#v0-11-0}
@@ -136,8 +154,6 @@ editLink: false
 <p>选片夹原位切换视频，记住切点，支持整片与历史版本选用</p><time>2026-12-29</time>
 
 </div>
-
-<details class="older"><summary>更早的 12 个版本</summary>
 
 <div class="rel flat">
 

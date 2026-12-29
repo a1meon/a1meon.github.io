@@ -2,8 +2,15 @@
  "id": "sparkprogram",
  "name": "SparkProgram MCP",
  "repo": "a1meon/sparkprogram-mcp",
- "latest": "0.17.1",
+ "latest": "0.17.2",
  "versions": [
+  {
+   "v": "0.17.2",
+   "date": "2026-12-29",
+   "title": "Prepare upcoming clips so continuous playback switches without a pause",
+   "notes": "Look up the next films and decode the first frame of the next two clips\nwhile the current one plays, then swap at the cut. Touching shots of one\nfilm play on without a seek. Stopping cancels a film that is still loading.",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/5e184fd05d28941fceb3f54221a4b641868b32bc"
+  },
   {
    "v": "0.17.1",
    "date": "2026-12-29",
