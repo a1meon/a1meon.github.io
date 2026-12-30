@@ -8,7 +8,79 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/sparkprogram.json。 -->
 
-<LiveLog id="sparkprogram" latest="0.18.5" :count="29" />
+<LiveLog id="sparkprogram" latest="0.19.2" :count="35" />
+
+<div class="rel flat">
+
+## 0.19.2 {#v0-19-2}
+
+<p>按原始视频参考核价，追溯样片转正片并自动复核旧费用</p><time>2026-12-30</time>
+
+</div>
+
+<details class="rel"><summary>
+
+## 0.19.1 {#v0-19-1}
+
+<p>费用查询先核验登录</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+修复 Mac 弹窗、画布历史计费与已采用单镜的修改意见
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/32f3383ef1fc326ec9a616edfd1796a6108b4fd3" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<details class="rel"><summary>
+
+## 0.19.0 {#v0-19-0}
+
+<p>更新后在原连接自动重载</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+费用自动匹配火山引擎 Seedance 价格
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/00b9079a65b1ecc9f4be30f366c3c60bcb0660e5" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<div class="rel flat">
+
+## 0.18.8 {#v0-18-8}
+
+<p>分离历史选片和分镜编号，跟踪多轮拆合来源并恢复早期版本镜号</p><time>2026-12-30</time>
+
+</div>
+
+<div class="rel flat">
+
+## 0.18.7 {#v0-18-7}
+
+<p>同段重拍沿用原分镜号，部分重拍后整段重出不再追加编号</p><time>2026-12-30</time>
+
+</div>
+
+<details class="rel"><summary>
+
+## 0.18.6 {#v0-18-6}
+
+<p>单镜重拍由智能体选素材，整段采用逐镜列出</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+- 单独重拍一个镜头时，素材和衔接参考图由智能体判断，也可以自己指定
+- 提示词只写这一个镜头，明显带了其他镜头的内容时拒绝提交
+- 对比旧版或连看前后镜时，可以一键回到原来的镜头
+- 镜头编号只占一行，放不下时用箭头翻看
+- 直接采用整段后，「修改」里逐个列出其中的镜头
+- 素材全部沿用时，确认框不再写上传素材
+- 「整片」改为「整段」
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/2d2355334e6f2f9c2fd39f3f129dbc1c0f71cb9e" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -95,6 +167,8 @@ editLink: false
 <p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/bfa5cdbede1900d5e33ee2a6b8d7efe1ef1086dd" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
 </div></details>
+
+<details class="older"><summary>更早的 25 个版本</summary>
 
 <details class="rel"><summary>
 
@@ -198,8 +272,6 @@ editLink: false
 <p>固定修改意见输入框高度，重新排布播放栏，用图标逐帧调整切点</p><time>2026-12-29</time>
 
 </div>
-
-<details class="older"><summary>更早的 19 个版本</summary>
 
 <div class="rel flat">
 

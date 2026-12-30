@@ -2,8 +2,50 @@
  "id": "sparkprogram",
  "name": "SparkProgram MCP",
  "repo": "a1meon/sparkprogram-mcp",
- "latest": "0.18.5",
+ "latest": "0.19.2",
  "versions": [
+  {
+   "v": "0.19.2",
+   "date": "2026-12-30",
+   "title": "按原始视频参考核价，追溯样片转正片并自动复核旧费用",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/4163779becb52e6cb3c422d2e20de4ad4a747a25"
+  },
+  {
+   "v": "0.19.1",
+   "date": "2026-12-30",
+   "title": "费用查询先核验登录，修复 Mac 弹窗、画布历史计费与已采用单镜的修改意见",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/32f3383ef1fc326ec9a616edfd1796a6108b4fd3"
+  },
+  {
+   "v": "0.19.0",
+   "date": "2026-12-30",
+   "title": "更新后在原连接自动重载，费用自动匹配火山引擎 Seedance 价格",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/00b9079a65b1ecc9f4be30f366c3c60bcb0660e5"
+  },
+  {
+   "v": "0.18.8",
+   "date": "2026-12-30",
+   "title": "分离历史选片和分镜编号，跟踪多轮拆合来源并恢复早期版本镜号",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/604d189910a79a3fc03aef56742cb2e685b990bb"
+  },
+  {
+   "v": "0.18.7",
+   "date": "2026-12-30",
+   "title": "同段重拍沿用原分镜号，部分重拍后整段重出不再追加编号",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/79d90d3c4c2dfe0aa2acbb52dc291122cc6b3eb1"
+  },
+  {
+   "v": "0.18.6",
+   "date": "2026-12-30",
+   "title": "单镜重拍由智能体选素材，整段采用逐镜列出",
+   "notes": "- 单独重拍一个镜头时，素材和衔接参考图由智能体判断，也可以自己指定\n- 提示词只写这一个镜头，明显带了其他镜头的内容时拒绝提交\n- 对比旧版或连看前后镜时，可以一键回到原来的镜头\n- 镜头编号只占一行，放不下时用箭头翻看\n- 直接采用整段后，「修改」里逐个列出其中的镜头\n- 素材全部沿用时，确认框不再写上传素材\n- 「整片」改为「整段」",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/2d2355334e6f2f9c2fd39f3f129dbc1c0f71cb9e"
+  },
   {
    "v": "0.18.5",
    "date": "2026-12-30",

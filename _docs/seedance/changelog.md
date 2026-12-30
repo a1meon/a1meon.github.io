@@ -8,7 +8,24 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/seedance.json。 -->
 
-<LiveLog id="seedance" latest="6.5" :count="36" />
+<LiveLog id="seedance" latest="6.6" :count="37" />
+
+<details class="rel"><summary>
+
+## 6.6 {#v6-6}
+
+<p>提交反馈不再询问，默认附上截图、视频片段和提示词原文</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+- 说“提交反馈”就直接提交，不建议去掉截图或视频，也不问要不要附；用户自己说不附的才不附。
+- 不再脱敏：剧名、角色名、段落 ID 写原样。只拦账号密钥。
+- 反馈写得更具体：第几秒、谁、哪里不对，用户原话，每一版改了什么、结果怎样，建议写成能直接放进 skill 的规则。条数不限。
+- 动作、表演、走位、台词的问题附 3–8 秒视频片段。附件放宽到 12 个、共 20 MB；没有附件要写明原因。
+
+<p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -182,6 +199,8 @@ editLink: false
 
 </div></details>
 
+<details class="older"><summary>更早的 27 个版本</summary>
+
 <details class="rel"><summary>
 
 ## 5.0 {#v5-0}
@@ -195,8 +214,6 @@ editLink: false
 <p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
 </div></details>
-
-<details class="older"><summary>更早的 26 个版本</summary>
 
 <details class="rel"><summary>
 
