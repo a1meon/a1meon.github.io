@@ -28,8 +28,8 @@
   {
    "v": "0.17.2",
    "date": "2026-12-29",
-   "title": "Prepare upcoming clips so continuous playback switches without a pause",
-   "notes": "Look up the next films and decode the first frame of the next two clips\nwhile the current one plays, then swap at the cut. Touching shots of one\nfilm play on without a seek. Stopping cancels a film that is still loading.",
+   "title": "连播提前载入后面的片段，换片段时不再停顿",
+   "notes": "- 播放当前片段时，提前载入后面两个片段并停在第一帧，到切点直接换上\n- 同一条视频里前后相连的镜头会一直播下去，不再停一下\n- 下一段还在加载时停止连播，会留在当前视频，不再突然跳过去",
    "url": "https://github.com/a1meon/sparkprogram-mcp/commit/5e184fd05d28941fceb3f54221a4b641868b32bc"
   },
   {

@@ -65,13 +65,13 @@ editLink: false
 
 ## 0.17.2 {#v0-17-2}
 
-<p>Prepare upcoming clips so continuous playback switches without a pause</p><time>2026-12-29</time>
+<p>连播提前载入后面的片段，换片段时不再停顿</p><time>2026-12-29</time>
 
 </summary><div class="rel-body">
 
-Look up the next films and decode the first frame of the next two clips
-while the current one plays, then swap at the cut. Touching shots of one
-film play on without a seek. Stopping cancels a film that is still loading.
+- 播放当前片段时，提前载入后面两个片段并停在第一帧，到切点直接换上
+- 同一条视频里前后相连的镜头会一直播下去，不再停一下
+- 下一段还在加载时停止连播，会留在当前视频，不再突然跳过去
 
 <p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/5e184fd05d28941fceb3f54221a4b641868b32bc" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
