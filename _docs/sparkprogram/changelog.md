@@ -8,7 +8,58 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/sparkprogram.json。 -->
 
-<LiveLog id="sparkprogram" latest="0.17.2" :count="23" />
+<LiveLog id="sparkprogram" latest="0.18.2" :count="26" />
+
+<details class="rel"><summary>
+
+## 0.18.2 {#v0-18-2}
+
+<p>先确认参数再上传，已采用的镜头不再重新生成</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+新对话也能找回之前的片段
+
+- 上传素材和生成前，先在对话里列清参数和素材，确认一次后才上传、提交
+- 新的一段没有说明时，默认全能参考、16:9 和 Skill 建议的秒数，模型、分辨率等会先询问
+- 修改时可以勾选已采用的镜头不再生成，会影响站位、动作或情绪衔接时先补好并提醒
+- 提示词的镜头从 1 连续编号，确认清单标明原镜头号
+- 新对话里可以按片段名找回并播放之前的片段，播放器新增「其他片段」入口
+- 修复重新打开旧对话后，卡片停在「任务已提交」、看不了视频的问题
+- 「连播」改为「预览成片」，按分镜顺序播放，切点逐帧校准
+- 「修改意见」改为「修改」，备注就地弹出，去掉「不用」按钮
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/bfa5cdbede1900d5e33ee2a6b8d7efe1ef1086dd" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<details class="rel"><summary>
+
+## 0.18.1 {#v0-18-1}
+
+<p>选片导出目录沿用版本菜单的项目名、集数、场次和段号</p><time>2026-12-29</time>
+
+</summary><div class="rel-body">
+
+重名自动编号
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/46f2c0841a9f6a13740d51ae6741be6c06848c04" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<details class="rel"><summary>
+
+## 0.18.0 {#v0-18-0}
+
+<p>回传后在后台向智能体交付整片连续画面和同步音轨</p><time>2026-12-29</time>
+
+</summary><div class="rel-body">
+
+按版本复用缓存
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/326f0922f484f80b666bf3a86346a99675d5abcb" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -115,6 +166,8 @@ film play on without a seek. Stopping cancels a film that is still loading.
 
 </div></details>
 
+<details class="older"><summary>更早的 16 个版本</summary>
+
 <div class="rel flat">
 
 ## 0.14.0 {#v0-14-0}
@@ -144,8 +197,6 @@ film play on without a seek. Stopping cancels a film that is still loading.
 <p>紧凑播放器控件、独立段落选片夹、片段命名与跨段拼接</p><time>2026-12-29</time>
 
 </div>
-
-<details class="older"><summary>更早的 13 个版本</summary>
 
 <div class="rel flat">
 

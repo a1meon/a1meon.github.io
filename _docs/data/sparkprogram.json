@@ -2,8 +2,29 @@
  "id": "sparkprogram",
  "name": "SparkProgram MCP",
  "repo": "a1meon/sparkprogram-mcp",
- "latest": "0.17.2",
+ "latest": "0.18.2",
  "versions": [
+  {
+   "v": "0.18.2",
+   "date": "2026-12-30",
+   "title": "先确认参数再上传，已采用的镜头不再重新生成，新对话也能找回之前的片段",
+   "notes": "- 上传素材和生成前，先在对话里列清参数和素材，确认一次后才上传、提交\n- 新的一段没有说明时，默认全能参考、16:9 和 Skill 建议的秒数，模型、分辨率等会先询问\n- 修改时可以勾选已采用的镜头不再生成，会影响站位、动作或情绪衔接时先补好并提醒\n- 提示词的镜头从 1 连续编号，确认清单标明原镜头号\n- 新对话里可以按片段名找回并播放之前的片段，播放器新增「其他片段」入口\n- 修复重新打开旧对话后，卡片停在「任务已提交」、看不了视频的问题\n- 「连播」改为「预览成片」，按分镜顺序播放，切点逐帧校准\n- 「修改意见」改为「修改」，备注就地弹出，去掉「不用」按钮",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/bfa5cdbede1900d5e33ee2a6b8d7efe1ef1086dd"
+  },
+  {
+   "v": "0.18.1",
+   "date": "2026-12-29",
+   "title": "选片导出目录沿用版本菜单的项目名、集数、场次和段号，重名自动编号",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/46f2c0841a9f6a13740d51ae6741be6c06848c04"
+  },
+  {
+   "v": "0.18.0",
+   "date": "2026-12-29",
+   "title": "回传后在后台向智能体交付整片连续画面和同步音轨，按版本复用缓存",
+   "notes": "",
+   "url": "https://github.com/a1meon/sparkprogram-mcp/commit/326f0922f484f80b666bf3a86346a99675d5abcb"
+  },
   {
    "v": "0.17.2",
    "date": "2026-12-29",

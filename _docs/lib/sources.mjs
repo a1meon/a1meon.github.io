@@ -46,7 +46,27 @@ export function parseReleases(list, name) {
   }));
 }
 
+// 提交说明不适合直接给读者看的版本，在这里写更新日志的文字。
+const WORDING = {
+  'a1meon/sparkprogram-mcp': {
+    '0.18.2': {
+      title: '先确认参数再上传，已采用的镜头不再重新生成，新对话也能找回之前的片段',
+      notes: [
+        '- 上传素材和生成前，先在对话里列清参数和素材，确认一次后才上传、提交',
+        '- 新的一段没有说明时，默认全能参考、16:9 和 Skill 建议的秒数，模型、分辨率等会先询问',
+        '- 修改时可以勾选已采用的镜头不再生成，会影响站位、动作或情绪衔接时先补好并提醒',
+        '- 提示词的镜头从 1 连续编号，确认清单标明原镜头号',
+        '- 新对话里可以按片段名找回并播放之前的片段，播放器新增「其他片段」入口',
+        '- 修复重新打开旧对话后，卡片停在「任务已提交」、看不了视频的问题',
+        '- 「连播」改为「预览成片」，按分镜顺序播放，切点逐帧校准',
+        '- 「修改意见」改为「修改」，备注就地弹出，去掉「不用」按钮',
+      ].join('\n'),
+    },
+  },
+};
+
 // 没有发行版的仓库：按提交里的版本号归组，同一版本的后续提交并进该版本。
+// 版本号往回改，说明前一个号没有发布，它的内容归到新号，不单独列出。
 export async function parseCommits(commits, repo, versionAt) {
   const groups = new Map();
   let current;
@@ -55,11 +75,15 @@ export async function parseCommits(commits, repo, versionAt) {
     const m = subject.match(/^v?(\d+\.\d+\.\d+)\s+(.*)$/);
     const v = m ? m[1] : (await versionAt(c.sha)) || current;
     const body = rest.filter((l) => l.trim() && !/^Co-Authored-By:/i.test(l)).join('\n');
-    if (!groups.has(v)) groups.set(v, { v, date: c.commit.author.date.slice(0, 10), title: m ? m[2] : subject, notes: body, url: c.html_url });
+    if (current && !groups.has(v) && newer(current, v)) {
+      const { title, notes } = groups.get(current);
+      groups.delete(current);
+      groups.set(v, { v, date: c.commit.author.date.slice(0, 10), title, notes, url: c.html_url });
+    } else if (!groups.has(v)) groups.set(v, { v, date: c.commit.author.date.slice(0, 10), title: m ? m[2] : subject, notes: body, url: c.html_url });
     else if (!/^update readme/i.test(subject)) groups.get(v).notes += `\n\n**后续改进：${subject}**\n\n${body}`;
     current = v;
   }
-  return [...groups.values()].reverse().map((g) => ({ ...g, notes: g.notes.trim() }));
+  return [...groups.values()].reverse().map((g) => ({ ...g, notes: g.notes.trim(), ...WORDING[repo]?.[g.v] }));
 }
 
 // 列表里显示的一句话：标题取第一个分句，没有标题就从说明里找。
