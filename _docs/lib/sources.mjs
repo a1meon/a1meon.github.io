@@ -70,6 +70,18 @@ const WORDING = {
         '- 「修改意见」改为「修改」，备注就地弹出，去掉「不用」按钮',
       ].join('\n'),
     },
+    '0.18.5': {
+      title: '成片顺序独立保存，支持只修改一个镜头，下载图标只保存当前视频',
+      notes: [
+        '- 成片顺序单独保存，后续版本只生成部分镜头时，已采用的镜头不再丢失或乱序',
+        '- 不同版本的镜头可以拖动混排，采用的整片可按切点拆成单个镜头排序，预览和导出都按这个顺序',
+        '- 任意历史版本的单个镜头可以单独修改并生成，智能体先看实际画面和成片里的前后镜头，沿用原版素材和参数',
+        '- 单镜面板可以替换、移除、添加素材，选择衔接参考帧，调整秒数',
+        '- 新镜头默认只是候选，可以和旧版对比、连着前后镜头看，采用后顶替原位置，旧版随时能换回',
+        '- 播放栏下载图标改为只保存当前视频，批量导出仍在选片夹',
+        '- 修复 0.18.4 版本号显示成 0.18.3，以及更新后一直提示需要重启的问题',
+      ].join('\n'),
+    },
   },
 };
 
@@ -80,7 +92,7 @@ export async function parseCommits(commits, repo, versionAt) {
   let current;
   for (const c of [...commits].reverse()) {
     const [subject, ...rest] = c.commit.message.split('\n');
-    const m = subject.match(/^v?(\d+\.\d+\.\d+)\s+(.*)$/);
+    const m = subject.match(/^v?(\d+\.\d+\.\d+)(?:\s+|：\s*)(.*)$/);
     const v = m ? m[1] : (await versionAt(c.sha)) || current;
     const body = rest.filter((l) => l.trim() && !/^Co-Authored-By:/i.test(l)).join('\n');
     if (current && !groups.has(v) && newer(current, v)) {

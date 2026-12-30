@@ -8,13 +8,33 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/sparkprogram.json。 -->
 
-<LiveLog id="sparkprogram" latest="0.18.4" :count="28" />
+<LiveLog id="sparkprogram" latest="0.18.5" :count="29" />
+
+<details class="rel"><summary>
+
+## 0.18.5 {#v0-18-5}
+
+<p>成片顺序独立保存，支持只修改一个镜头，下载图标只保存当前视频</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+- 成片顺序单独保存，后续版本只生成部分镜头时，已采用的镜头不再丢失或乱序
+- 不同版本的镜头可以拖动混排，采用的整片可按切点拆成单个镜头排序，预览和导出都按这个顺序
+- 任意历史版本的单个镜头可以单独修改并生成，智能体先看实际画面和成片里的前后镜头，沿用原版素材和参数
+- 单镜面板可以替换、移除、添加素材，选择衔接参考帧，调整秒数
+- 新镜头默认只是候选，可以和旧版对比、连着前后镜头看，采用后顶替原位置，旧版随时能换回
+- 播放栏下载图标改为只保存当前视频，批量导出仍在选片夹
+- 修复 0.18.4 版本号显示成 0.18.3，以及更新后一直提示需要重启的问题
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/49ad831a3b6ddb84687772b5628a0e2fa2e5be14" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
 ## 0.18.4 {#v0-18-4}
 
-<p>0.18.4：记住不再生成的镜头，修改意见同时写明两个镜头号</p><time>2026-12-30</time>
+<p>记住不再生成的镜头，修改意见同时写明两个镜头号</p><time>2026-12-30</time>
 
 </summary><div class="rel-body">
 
@@ -179,6 +199,8 @@ editLink: false
 
 </div>
 
+<details class="older"><summary>更早的 19 个版本</summary>
+
 <div class="rel flat">
 
 ## 0.16.1 {#v0-16-1}
@@ -186,8 +208,6 @@ editLink: false
 <p>修复跳过未生成修改稿时的版本号，优化播放进度与模型信息</p><time>2026-12-29</time>
 
 </div>
-
-<details class="older"><summary>更早的 18 个版本</summary>
 
 <div class="rel flat">
 
