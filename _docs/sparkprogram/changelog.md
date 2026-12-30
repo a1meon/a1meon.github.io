@@ -8,7 +8,50 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/sparkprogram.json。 -->
 
-<LiveLog id="sparkprogram" latest="0.18.2" :count="26" />
+<LiveLog id="sparkprogram" latest="0.18.4" :count="28" />
+
+<details class="rel"><summary>
+
+## 0.18.4 {#v0-18-4}
+
+<p>0.18.4：记住不再生成的镜头，修改意见同时写明两个镜头号</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+- 选过一次“不再生成”后，同一段后面的修改默认沿用，每个镜头直接写明沿用或重新生成，可一键全部切换
+- 只重出部分镜头后，提交的意见同时写明整段分镜的编号和对应版本提示词里的编号
+- 电脑繁忙时自动识别的切点不再偏晚，预览成片不再闪出下一镜
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/7d2233a508c2588a69b5693747be5e63ac2481bb" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<details class="rel"><summary>
+
+## 0.18.3 {#v0-18-3}
+
+<p>生成确认改为弹出选择框</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+显示 token 消耗和费用；修复登录框和画布回传
+
+- 生成前弹出选择框列出参数，一直等到用户选择，没选不上传、不扣费
+- 回传后显示 token 消耗和按火山引擎定价估算的费用，累计每满 200 元提醒一次
+- 修复首次使用时登录窗口不显示却提示去登录的问题
+- 修复画布视频和播放地址较晚返回时没有回传的问题
+- 检查 Codex 客户端是否为最新版，过旧时询问是否升级
+- 自动测试覆盖全部工具的完整流程、真实浏览器里的播放器和安装注册
+
+**后续改进：加快 Windows 登录窗口打开速度，不再扫描全部 PowerShell 模块**
+
+
+
+**后续改进：播放器测试收尾时先关闭浏览器再删除临时文件夹，避免在 Windows 上卡住**
+
+<p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/ce29bd37214ea8ac34141269725e43e5f1fbb8a9" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -144,6 +187,8 @@ editLink: false
 
 </div>
 
+<details class="older"><summary>更早的 18 个版本</summary>
+
 <div class="rel flat">
 
 ## 0.16.0 {#v0-16-0}
@@ -165,8 +210,6 @@ editLink: false
 <p class="src"><a href="https://github.com/a1meon/sparkprogram-mcp/commit/3fa01fe9e5b49288c1d1d800eff28ab63ae1e96d" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
 </div></details>
-
-<details class="older"><summary>更早的 16 个版本</summary>
 
 <div class="rel flat">
 
