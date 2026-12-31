@@ -8,7 +8,43 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/seedance.json。 -->
 
-<LiveLog id="seedance" latest="6.6" :count="37" />
+<LiveLog id="seedance" latest="6.8" :count="39" />
+
+<details class="rel"><summary>
+
+## 6.8 {#v6-8}
+
+<p>不再把画外的人写进镜头</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+不再照抄剧本里“涨红、青筋、瞪眼”这类形容
+
+- 看向画外只写方向，不写在看谁；听的人不在画面里就不提；几个人的反应分到拍得到他的那一镜。原来的规则和示例教的是“看向画外的某某”，已全部改掉。
+- 从剧本只取台词、事件和结果，对脸色、眼神、情绪程度的形容一律换成动作（script-analysis.md 第 0.1 节）。
+- 脚本从“请确认”改成“必须改”，不改不能交付，并给出安全写法；用户当面要那个效果时用 --keep 放行。
+- 两个以上角色的新段落，没做预演不能交付；预演会查出每一镜拍不到却写了名字的人。
+
+<p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
+
+<details class="rel"><summary>
+
+## 6.7 {#v6-7}
+
+<p>自己去 NAS 或本地的项目资产目录找图和音色，不用一张张发</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+- 登记一次目录，以后按剧名、角色、场景、造型查找，列出尺寸和不合规的地方；没登记的照旧用用户发的图。
+- 造型图没有脸时，要求再配一张脸部图；图和剧本对不上时告诉用户。
+- 每交付一段，自动把用到的素材记上场次，存在资产目录的索引里，大家共用；只加不减，不改素材。
+- 没给剧本时，能列出项目文件夹里的剧本。
+
+<p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -161,6 +197,8 @@ editLink: false
 
 </div></details>
 
+<details class="older"><summary>更早的 29 个版本</summary>
+
 <details class="rel"><summary>
 
 ## 5.2 {#v5-2}
@@ -198,8 +236,6 @@ editLink: false
 <p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
 </div></details>
-
-<details class="older"><summary>更早的 27 个版本</summary>
 
 <details class="rel"><summary>
 
