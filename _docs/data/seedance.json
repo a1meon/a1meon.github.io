@@ -2,8 +2,15 @@
  "id": "seedance",
  "name": "Seedance 导演 Skill",
  "repo": "a1meon/seedance25-director",
- "latest": "6.8",
+ "latest": "6.9",
  "versions": [
+  {
+   "v": "6.9",
+   "date": "2026-12-30",
+   "title": "没有戏份的角色和群演也要演，不再呆站着。",
+   "notes": "- 画面里的每个人都有一件正在做的事，主戏最重的那一下再给一个小反应；看得清的群演分成两三种不同的事，虚化的写一句整体的走动或忙碌（performance.md 第 8.1 节）。\n- 不抢戏：动作比主体小，和主体错开，不加台词；不需要他就收紧景别，让他不入画。\n- 原来写着其他人可以“保持静止”“可以不写”，已删掉；示例里只写了位置的人都补上状态。\n- 脚本检查：预演时每个人都要写 act；提示词里只写了位置、闭着嘴、听着的人，文戏不改不能交付，武戏提示确认。\n",
+   "url": "https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md"
+  },
   {
    "v": "6.8",
    "date": "2026-12-30",

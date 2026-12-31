@@ -8,7 +8,24 @@ editLink: false
 
 <!-- 由 scripts/pull.mjs 生成，请勿手改。早期版本在 history/seedance.json。 -->
 
-<LiveLog id="seedance" latest="6.8" :count="39" />
+<LiveLog id="seedance" latest="6.9" :count="40" />
+
+<details class="rel"><summary>
+
+## 6.9 {#v6-9}
+
+<p>没有戏份的角色和群演也要演，不再呆站着</p><time>2026-12-30</time>
+
+</summary><div class="rel-body">
+
+- 画面里的每个人都有一件正在做的事，主戏最重的那一下再给一个小反应；看得清的群演分成两三种不同的事，虚化的写一句整体的走动或忙碌（performance.md 第 8.1 节）。
+- 不抢戏：动作比主体小，和主体错开，不加台词；不需要他就收紧景别，让他不入画。
+- 原来写着其他人可以“保持静止”“可以不写”，已删掉；示例里只写了位置的人都补上状态。
+- 脚本检查：预演时每个人都要写 act；提示词里只写了位置、闭着嘴、听着的人，文戏不改不能交付，武戏提示确认。
+
+<p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
+
+</div></details>
 
 <details class="rel"><summary>
 
@@ -174,6 +191,8 @@ editLink: false
 
 </div></details>
 
+<details class="older"><summary>更早的 30 个版本</summary>
+
 <details class="rel"><summary>
 
 ## 5.3 {#v5-3}
@@ -196,8 +215,6 @@ editLink: false
 <p class="src"><a href="https://github.com/a1meon/seedance25-director/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">GitHub 原文</a></p>
 
 </div></details>
-
-<details class="older"><summary>更早的 29 个版本</summary>
 
 <details class="rel"><summary>
 
